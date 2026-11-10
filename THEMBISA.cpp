@@ -34,8 +34,8 @@ int _tmain()
 
 	start = clock();
 	//GenerateSample(); // Not yet updated in THEMBISA
-	//RunSample();	// Remember to set FixedUncertainty = 1 before running this function
-	runIMIS(0.0);
+	RunSample();	// Remember to set FixedUncertainty = 1 before running this function
+	//runIMIS(0.0);
 	//MaximizeLikelihood(0.0000001, "InitialSimplex.txt", "FinalSimplex.txt");
 	/*ReadAllFiles();
 	CurrSim = 1;
@@ -3513,6 +3513,9 @@ void ReadAdultAssumps()
 	file.ignore(255, '\n');
 	file.ignore(255, '\n');
 	file >> EffectOATstopOnInjExit;
+	file.ignore(255, '\n');
+	file.ignore(255, '\n');
+	file >> OR_VLSonOAT;
 	file.close();
 	
 	// Perform basic calculations in "Adult assumptions" sheet
@@ -6684,8 +6687,11 @@ void SetActivityByStage()
 {
 	int is, id, ic, iy, ig, ia;
 	double UnadjRelSex[5], Temp1, Temp2, Temp3, TempCD4, ORsuppress, VCTcondomTemp, omega[2], theta;
+	double OR_VLS_PWID;
 
 	iy = CurrYear - StartYear;
+	OR_VLS_PWID = ORsuppressionPWID * pow(OR_VLSonOAT, RateOATstart[iy] / 
+		(RateOATstart[iy] + RateOATstop + ExitRateInjOAT));
 
 	// Calculate ARTinfectivity and ARTinfectivityPWID
 	theta = log(VLeffectInfectivity) / (ShapeVL * pow(2.0, ShapeVL - 1.0));
@@ -6703,7 +6709,7 @@ void SetActivityByStage()
 				}
 				Temp2 = 1.0 / (1.0 + (1.0 - CurrSuppression200) / (CurrSuppression200 * ORsuppress));
 				Temp3 = 1.0 / (1.0 + (1.0 - CurrSuppression200) / (CurrSuppression200 * ORsuppress *
-					ORsuppressionPWID));
+					OR_VLS_PWID));
 				omega[1] = -log(Temp2) / pow(6.0 - log10(400), ShapeVL);
 				ARTinfectivity[ic][ig][ia] = (omega[1] / (omega[1] + theta)) /
 					(omega[0] / (omega[0] + theta));
@@ -14130,11 +14136,13 @@ void CalcVLSstartYr()
 {
 	int ia, ig, is, id, iy;
 	double Temp1[2], Temp2, Temp3, Temp4[2], ORsuppress, TempART[4][2][81], TempVL[4][2][81], CumPaedART[2], PreRebound[2];
-	double TempART_ID[4][2][81], TempVL_ID[4][2][81]; // For PWID
+	double TempART_ID[4][2][81], TempVL_ID[4][2][81], OR_VLS_PWID; // For PWID
 	double Temp3store[3][2], Temp4store[3][2]; // stored summations at age 15, 50, 90 (1st index), by sex (2nd index)
 	double LowVLstore[5][2][4]; // Denominators in LowVLuntreated, by CD4, sex and age (<15 naive, 15+ naive, <15 stopped, 15+ stopped)
 
 	iy = CurrYear - StartYear;
+	OR_VLS_PWID = ORsuppressionPWID * pow(OR_VLSonOAT, RateOATstart[iy] / (RateOATstart[iy] + RateOATstop + ExitRateInjOAT));
+	
 	Temp1[0] = pow((6.0 - log10(1000)) / (6.0 - log10(400)), ShapeVL); // F(t2) formula in Table 1 of JIAS 2021 (24(S5):e25776)
 	Temp1[1] = pow((6.0 - log10(50)) / (6.0 - log10(400)), ShapeVL50);
 	for (ig = 0; ig < 2; ig++){
@@ -14151,7 +14159,7 @@ void CalcVLSstartYr()
 				TempVL[is][ig][ia] = 1.0 / (1.0 + (1.0 - CurrSuppression200) / (CurrSuppression200 *
 					ORsuppress));
 				TempVL_ID[is][ig][ia] = 1.0 / (1.0 + (1.0 - CurrSuppression200) / (CurrSuppression200 *
-					ORsuppress * ORsuppressionPWID));
+					ORsuppress * OR_VLS_PWID));
 			}
 		}
 		for (ia = 5; ia < 81; ia++){

@@ -18,7 +18,7 @@ int ProjectionTerm = 41; ///< Note that entering term of 10 will give you result
 int CurrYear;
 int CurrMonth; ///< 0 to 11
 
-int FixedUncertainty = 0;
+int FixedUncertainty = 1;
 const int VaryFutureInterventions = 0; ///< 0 = fix the future rollout at Rollout.txt values
 const int VaryFutureInterventionsTB = 0; ///< 0 = fix the future rollout at TBrollout.txt values
 const int FixedARTinitiation = 0; ///< 1 = fix the rates of ART initiation at the values generated in
@@ -342,6 +342,7 @@ double ExitRateInjOAT; ///< Annual rate of ceasing injecting while on OAT
 double MaxExitInjOAT; ///< Maximum increase in ceasing injecting due to OAT
 double EffectOATstartOnInjExit; ///< Effect of OAT initiation rate on exit from injecting
 double EffectOATstopOnInjExit; ///< Effect of rate of stopping OAT on exit from injecting
+double OR_VLSonOAT; ///< Effect of OAT on viral suppression in PWID on ART
 double ARTinfectivityPWID[4][2][81]; ///< Rel infectivity after ART start, by CD4, sex, age
 
 //=============================================================================
@@ -1488,7 +1489,7 @@ double TBprev2018[2]; ///< Modelled pulmonary TB prevalence in 2018, by sex
 ///< Priors and likelihood
 
 double LogLikelihood;
-const int MCMCdim = 4; ///< Number of parameters in uncertainty analysis
+const int MCMCdim = 6; ///< Number of parameters in uncertainty analysis
 const int MaxPriors = 151; ///< Number of input rows in Priors file (149 for HIV, 65 for TB)
 int InclPriors[MaxPriors][2]; ///< Indicator of which priors are included (1st index) and if
 							  ///< included their index in MCMCdim (2nd index)
