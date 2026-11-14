@@ -14984,6 +14984,7 @@ void SetCurrYearParameters()
 		temp = RateOATstart[iy] / (RateOATstart[iy] + RateOATstop + ExitRateInjOAT);
 		RRneedleShareHarmRed = (temp * (1.0 - RednNeedleShareOAT) + 1.0 - temp) * (1.0 -
 			RednNeedleSharePerNeedleDist * NeedleCoverage[iy]);
+		if (RRneedleShareHarmRed <= 0.0) { RRneedleShareHarmRed = 0.0001; }
 	}
 	else { RRneedleShareHarmRed = 1.0; }
 
@@ -22977,6 +22978,8 @@ void RunSample()
 	MSMprev18plus.RecordSample("MSMprev18plus.txt");*/
 
 	// Write HIV incidence outputs to text files
+	NewHIVinPWID.RecordSample("NewHIVinPWID.txt");
+	TotalNewHIV.RecordSample("TotalNewHIV.txt");
 	/*NewHIVinFSW.RecordSample("NewHIVinFSW.txt");
 	NewHIVclients.RecordSample("NewHIVclients.txt");
 	NewAdultHIV.RecordSample("NewAdultHIV.txt");

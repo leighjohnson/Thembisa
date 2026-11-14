@@ -14,7 +14,7 @@ using namespace std;
 //=============================================================================
 
 int StartYear = 1985;
-int ProjectionTerm = 41; ///< Note that entering term of 10 will give you results in 1994
+int ProjectionTerm = 56; ///< Note that entering term of 10 will give you results in 1994
 int CurrYear;
 int CurrMonth; ///< 0 to 11
 
