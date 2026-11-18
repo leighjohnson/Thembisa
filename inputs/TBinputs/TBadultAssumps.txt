@@ -39,7 +39,7 @@ RatioMinToBaseInfectivity
 PropFastProg 0.05
 0.0903
 Reactivation 0.001
-0.00173
+0.00100
 MortalitySmPos
 0.1074
 MortalitySmNeg
@@ -95,9 +95,9 @@ RRimmunePer100CD4increase
 HealthSeekingTB 1.39
 1.46
 HealthSeekingGen (DHS 1998, 2003)
-1.26
+1.004
 HealthSeekingTBLS (2011 GHS)
-0.196
+0.104
 RRhealthSeekingFem (Horton 2016) 1.47
 1.289
 RRhealthSeekingHIV

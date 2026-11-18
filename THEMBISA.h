@@ -76,18 +76,20 @@ const int CalibMarriageData = 0; ///< 1 = calibrate to marriage data
 const int CalibANC_ART = 0; ///< 1 = calibrate to % of HIV+ ANC attenders previously on ART
 const int CalibAHDpaedART = 0; ///< 1 = calibrate to % of kids starting ART w severe immunodeficiency
 
-const int CalibTBdeathsA = 0; ///< 1 = calibrate to recorded TB deaths in adults
-const int CalibTBdeathsPLHIV = 0; ///< 1 = calibrate to expected TB deaths in HIV-pos adults
-const int CalibETRdeathsA = 0; ///< 1 = calibrate to recorded death rate in treated TB patients
-const int CalibTBcasesA = 0; ///< 1 = calibrate to recorded # treated TB cases in adults
-const int CalibTBdiagnosesA = 0; ///< 1 = calibrate to adult TB microbiological tests
-const int CalibHIVprevETR = 0; ///< 1 = calibrate to HIV prev data in adult TB cases
-const int CalibTBprev = 0; ///< 1 = calibrate to adult TB prevalence survey data
+const int TBcalibPreCOVID = 1; ///< 1 means include data from pre-2020 
+const int TBcalibPostCOVID = 0; ///< 1 means include data from 2020 onwards
+const int CalibTBdeathsA = 1; ///< 1 = calibrate to recorded TB deaths in adults
+const int CalibTBdeathsPLHIV = 1; ///< 1 = calibrate to expected TB deaths in HIV-pos adults
+const int CalibETRdeathsA = 1; ///< 1 = calibrate to recorded death rate in treated TB patients
+const int CalibTBcasesA = 1; ///< 1 = calibrate to recorded # treated TB cases in adults
+const int CalibTBdiagnosesA = 1; ///< 1 = calibrate to adult TB microbiological tests
+const int CalibHIVprevETR = 1; ///< 1 = calibrate to HIV prev data in adult TB cases
+const int CalibTBprev = 1; ///< 1 = calibrate to adult TB prevalence survey data
 const int CalibRifResPropn = 0; ///< 1 = calibrate to % of TB cases that are rifampicin-resistant
 const int CalibSmPosHH = 0; ///< 1 = calibrate to TB prevalence survey data on smear-pos propn
 const int CalibRRscreen = 0; ///< 1 = calibrate to RR screening in TB symptomatic patients
-const int CalibTB_HIV_OR = 0; ///< 1 = calibrate to odds ratios of HIV-TB associations
-const int CalibPHCvisits = 1; ///< 1 = calibrate to data on # of PHC visits, % due to TB symptoms
+const int CalibTB_HIV_OR = 1; ///< 1 = calibrate to odds ratios of HIV-TB associations
+const int CalibPHCvisits = 0; ///< 1 = calibrate to data on # of PHC visits, % due to TB symptoms
 
 //=============================================================================
 ///< Parameters in the 'AdultAssumps' file
@@ -1492,7 +1494,7 @@ double TBprev2018[2]; ///< Modelled pulmonary TB prevalence in 2018, by sex
 ///< Priors and likelihood
 
 double LogLikelihood;
-const int MCMCdim = 2; ///< Number of parameters in uncertainty analysis
+const int MCMCdim = 13; ///< Number of parameters in uncertainty analysis
 const int MaxPriors = 65; ///< Number of input rows in Priors file (149 for HIV, 65 for TB)
 int InclPriors[MaxPriors][2]; ///< Indicator of which priors are included (1st index) and if
 							  ///< included their index in MCMCdim (2nd index)
@@ -2809,6 +2811,7 @@ PostOutputArray TBtestingYieldART(56);
 PostOutputArray TBtestingYieldNoART(56);
 PostOutputArray TBsymptomaticPHC(56);
 PostOutputArray SeekingRxTB_PHC(56);
+PostOutputArray TotAdultPHCvisits(56);
 PostOutputArray ETRbias(5);
 PostOutputArray VRbiasTB(1);
 PostOutputArray TBlogL(10);

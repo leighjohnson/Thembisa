@@ -16086,6 +16086,7 @@ void CalcTBscreenPropn()
 		}
 		TBsymptomaticPHC.out[CurrSim - 1][iy] = TotPHCwTBsymptoms[iy] / TotAttendingPHC[iy];
 		SeekingRxTB_PHC.out[CurrSim - 1][iy] = TotPHCdueTBsymptoms[iy] / TotAttendingPHC[iy];
+		TotAdultPHCvisits.out[CurrSim - 1][iy] = TotAttendingPHC[iy];
 	}
 	if (RateART_TBscreened[iy] > 0.0 || PropnHHcontactScreened[iy] > 0.0) { 
 		ModelTBtests[iy] += TotTUTTtests; 
@@ -19974,6 +19975,7 @@ void GetAddedTBoutputs(const char* filout)
 	NewRxAdultTBscreenD2D.GetMeans(); // Moved from GetTBoutputs
 	TBsymptomaticPHC.GetMeans();
 	SeekingRxTB_PHC.GetMeans();
+	TotAdultPHCvisits.GetMeans();
 
 	// Drug-resistant TB outputs
 	SummOutRow += 3;
@@ -20083,17 +20085,17 @@ void CalcLikelihood()
 		LogLikelihood += CalcPWIDprevLogL();}
 	if (CalibTBdeathsA == 1) {
 		LogLikelihood += CalcAdultTBmortLogL();}
-	if (CalibTBdeathsPLHIV == 1) {
+	if (CalibTBdeathsPLHIV == 1 && TBcalibPreCOVID == 1) {
 		LogLikelihood += CalcTBmortPLHIVlogL();}
-	if (CalibETRdeathsA == 1) {
+	if (CalibETRdeathsA == 1 && TBcalibPreCOVID == 1) {
 		LogLikelihood += CalcETRmortLogL();}
 	if (CalibTBcasesA == 1) {
 		LogLikelihood += CalcAdultTBcasesLogL();}
 	if (CalibTBdiagnosesA == 1) {
 		LogLikelihood += CalcAdultTBlabDiagLogL();}
-	if (CalibHIVprevETR == 1) {
+	if (CalibHIVprevETR == 1 && TBcalibPreCOVID == 1) {
 		LogLikelihood += CalcHIVprevETRlogL();}
-	if (CalibTBprev == 1) {
+	if (CalibTBprev == 1 && TBcalibPreCOVID == 1) {
 		LogLikelihood += CalcTBprevLogL();}
 	if (ProvModel == 0){
 		if (CalibPaedPrev == 1){
@@ -20122,7 +20124,7 @@ void CalcLikelihood()
 			LogLikelihood += CalcSmPosHHlogL();}
 		if (CalibRRscreen == 1) {
 			LogLikelihood += CalcRRscreenLogL();}
-		if (CalibTB_HIV_OR == 1) {
+		if (CalibTB_HIV_OR == 1 && TBcalibPreCOVID == 1) {
 			LogLikelihood += CalcTB_HIV_ORlogL();}
 		if (CalibPHCvisits == 1) {
 			LogLikelihood += CalcPHC_TBlogL();}
@@ -23381,24 +23383,26 @@ double CalcAdultTBmortLogL()
 	// Calculate likelihood
 	TempLogL = 0.0;
 	for (iy = 0; iy < YearLimit; iy++) {
-		if (iy == YearLimit - 2) { ErrorVar *= 0.25; } // To impose a better fit to the most recent data
-		for (ig = 0; ig < 2; ig++) {
-			Temp3[ig] = 0.0;
-			Temp4[ig] = 0.0;
-		}
-		for (ia = 1; ia < UpperAge; ia++) {
+		//if (iy == YearLimit - 2) { ErrorVar *= 0.25; } // To impose a better fit to the most recent data
+		if (TBcalibPreCOVID == 1 || (TBcalibPostCOVID == 1 && iy >= 23)) {
 			for (ig = 0; ig < 2; ig++) {
-				Temp3[ig] += ModelTBdeathsA[ia][iy][ig];
-				Temp4[ig] += RecordedTBdeathsA[ia][iy][ig] * TBmortAdj;
-				//Temp1 = log(ModelTBdeathsA[ia][iy][ig]) - log(RecordedTBdeathsA[ia][iy][ig] * TBmortAdj);
-				//TempLogL += -0.5 * (log(2.0 * 3.141592654 * ErrorVar) +
-				//	pow(Temp1, 2.0) / ErrorVar);
+				Temp3[ig] = 0.0;
+				Temp4[ig] = 0.0;
 			}
+			for (ia = 1; ia < UpperAge; ia++) {
+				for (ig = 0; ig < 2; ig++) {
+					Temp3[ig] += ModelTBdeathsA[ia][iy][ig];
+					Temp4[ig] += RecordedTBdeathsA[ia][iy][ig] * TBmortAdj;
+					//Temp1 = log(ModelTBdeathsA[ia][iy][ig]) - log(RecordedTBdeathsA[ia][iy][ig] * TBmortAdj);
+					//TempLogL += -0.5 * (log(2.0 * 3.141592654 * ErrorVar) +
+					//	pow(Temp1, 2.0) / ErrorVar);
+				}
+			}
+			TempLogL += -0.5 * (log(2.0 * 3.141592654 * ErrorVar) +
+				pow(log(Temp3[0]) - log(Temp4[0]), 2.0) / ErrorVar);
+			TempLogL += -0.5 * (log(2.0 * 3.141592654 * ErrorVar) +
+				pow(log(Temp3[1]) - log(Temp4[1]), 2.0) / ErrorVar);
 		}
-		TempLogL += -0.5 * (log(2.0 * 3.141592654 * ErrorVar) +
-			pow(log(Temp3[0]) - log(Temp4[0]), 2.0) / ErrorVar);
-		TempLogL += -0.5 * (log(2.0 * 3.141592654 * ErrorVar) +
-			pow(log(Temp3[1]) - log(Temp4[1]), 2.0) / ErrorVar);
 	}
 	if (FixedUncertainty == 1) {
 		TBlogL.out[CurrSim - 1][0] = TempLogL;
@@ -23486,74 +23490,81 @@ double CalcAdultTBcasesLogL()
 	int ia, ig, iy, UpperAge;
 	double TempLogL, Temp1, Temp2, ErrorVar, TBcaseAdj, TBcaseAdj2, Temp3[2], Temp4[2];
 
-	TempLogL = 0.0;
-
 	// First calculate ModelTBcasesA (after interpolation) and TBcaseAdj
 	UpperAge = 16;
-	Temp1 = 0.0;
-	Temp2 = 0.0;
-	for (iy = 0; iy < 13; iy++) {
-		for (ia = 1; ia < UpperAge; ia++) {
-			for (ig = 0; ig < 2; ig++) {
-				ModelTBcasesA[ia][iy][ig] = 0.5 * (TBadultRxBy5yr[iy + 18][ia][ig] +
-					TBadultRxBy5yr[iy + 19][ia][ig]);
-				if (ModelTBcasesA[ia][iy][ig] < 0.0) { ModelTBcasesA[ia][iy][ig] = 0.0001; }
-				Temp1 += ModelTBcasesA[ia][iy][ig];
-				Temp2 += RecordedTBcasesA[ia][iy][ig];
+	if (TBcalibPreCOVID == 1) {
+		Temp1 = 0.0;
+		Temp2 = 0.0;
+		for (iy = 0; iy < 13; iy++) {
+			for (ia = 1; ia < UpperAge; ia++) {
+				for (ig = 0; ig < 2; ig++) {
+					ModelTBcasesA[ia][iy][ig] = 0.5 * (TBadultRxBy5yr[iy + 18][ia][ig] +
+						TBadultRxBy5yr[iy + 19][ia][ig]);
+					if (ModelTBcasesA[ia][iy][ig] < 0.0) { ModelTBcasesA[ia][iy][ig] = 0.0001; }
+					Temp1 += ModelTBcasesA[ia][iy][ig];
+					Temp2 += RecordedTBcasesA[ia][iy][ig];
+				}
 			}
 		}
+		TBcaseAdj = Temp1 / Temp2;
+		if (TBcaseAdj < 1.0) { TBcaseAdj = 1.0; }
+		if (TBcaseAdj > 1.3) { TBcaseAdj = 1.3; }
 	}
-	TBcaseAdj = Temp1 / Temp2;
-	if (TBcaseAdj < 1.0) { TBcaseAdj = 1.0; }
-	if (TBcaseAdj > 1.3) { TBcaseAdj = 1.3; }
 
 	// Similarly calculate TBcaseAdj2
-	Temp1 = 0.0;
-	Temp2 = 0.0;
-	for (iy = 0; iy < 6; iy++) {
-		ModelTBcasesDHIS[iy] = 0.0;
-		for (ia = 1; ia < UpperAge; ia++) {
-			for (ig = 0; ig < 2; ig++) {
-				ModelTBcasesDHIS[iy] += 0.5 * (TBadultRxBy5yr[iy + 34][ia][ig] +
-					TBadultRxBy5yr[iy + 35][ia][ig]);
+	if (TBcalibPostCOVID == 1) {
+		Temp1 = 0.0;
+		Temp2 = 0.0;
+		for (iy = 0; iy < 6; iy++) {
+			ModelTBcasesDHIS[iy] = 0.0;
+			for (ia = 1; ia < UpperAge; ia++) {
+				for (ig = 0; ig < 2; ig++) {
+					ModelTBcasesDHIS[iy] += 0.5 * (TBadultRxBy5yr[iy + 34][ia][ig] +
+						TBadultRxBy5yr[iy + 35][ia][ig]);
+				}
 			}
+			if (ModelTBcasesDHIS[iy] < 0.0) { ModelTBcasesDHIS[iy] = 0.0001; }
+			Temp1 += ModelTBcasesDHIS[iy];
+			Temp2 += RecordedTBcasesDHIS[iy];
 		}
-		if (ModelTBcasesDHIS[iy] < 0.0) { ModelTBcasesDHIS[iy] = 0.0001; }
-		Temp1 += ModelTBcasesDHIS[iy];
-		Temp2 += RecordedTBcasesDHIS[iy];
+		TBcaseAdj2 = Temp1 / Temp2;
+		if (TBcaseAdj2 < 0.9) { TBcaseAdj2 = 0.9; }
+		if (TBcaseAdj2 > 1.2) { TBcaseAdj2 = 1.2; }
 	}
-	TBcaseAdj2 = Temp1 / Temp2;
-	if (TBcaseAdj2 < 0.9) { TBcaseAdj2 = 0.9; }
-	if (TBcaseAdj2 > 1.2) { TBcaseAdj2 = 1.2; }
 
 	ErrorVar = 0.01; // Previously 0.04
 
-	// Calculate likelihood for ETR data
 	TempLogL = 0.0;
-	for (iy = 0; iy < 13; iy++) {
-		for (ig = 0; ig < 2; ig++) {
-			Temp3[ig] = 0.0;
-			Temp4[ig] = 0.0;
-		}
-		for (ia = 1; ia < UpperAge; ia++) {
+
+	// Calculate likelihood for ETR data
+	if (TBcalibPreCOVID == 1) {
+		for (iy = 0; iy < 13; iy++) {
 			for (ig = 0; ig < 2; ig++) {
-				Temp3[ig] += ModelTBcasesA[ia][iy][ig];
-				Temp4[ig] += RecordedTBcasesA[ia][iy][ig] * TBcaseAdj;
-				//Temp1 = log(ModelTBcasesA[ia][iy][ig]) - log(RecordedTBcasesA[ia][iy][ig] * TBcaseAdj);
-				//TempLogL += -0.5 * (log(2.0 * 3.141592654 * ErrorVar) +
-				//	pow(Temp1, 2.0) / ErrorVar);
+				Temp3[ig] = 0.0;
+				Temp4[ig] = 0.0;
 			}
+			for (ia = 1; ia < UpperAge; ia++) {
+				for (ig = 0; ig < 2; ig++) {
+					Temp3[ig] += ModelTBcasesA[ia][iy][ig];
+					Temp4[ig] += RecordedTBcasesA[ia][iy][ig] * TBcaseAdj;
+					//Temp1 = log(ModelTBcasesA[ia][iy][ig]) - log(RecordedTBcasesA[ia][iy][ig] * TBcaseAdj);
+					//TempLogL += -0.5 * (log(2.0 * 3.141592654 * ErrorVar) +
+					//	pow(Temp1, 2.0) / ErrorVar);
+				}
+			}
+			TempLogL += -0.5 * (log(2.0 * 3.141592654 * ErrorVar) +
+				pow(log(Temp3[0]) - log(Temp4[0]), 2.0) / ErrorVar);
+			TempLogL += -0.5 * (log(2.0 * 3.141592654 * ErrorVar) +
+				pow(log(Temp3[1]) - log(Temp4[1]), 2.0) / ErrorVar);
 		}
-		TempLogL += -0.5 * (log(2.0 * 3.141592654 * ErrorVar) +
-			pow(log(Temp3[0]) - log(Temp4[0]), 2.0) / ErrorVar);
-		TempLogL += -0.5 * (log(2.0 * 3.141592654 * ErrorVar) +
-			pow(log(Temp3[1]) - log(Temp4[1]), 2.0) / ErrorVar);
 	}
 
 	// Add likelihood for DHIS data
-	for (iy = 0; iy < 6; iy++) {
-		TempLogL += -0.5 * (log(2.0 * 3.141592654 * ErrorVar) + pow(log(ModelTBcasesDHIS[iy]) -
-			log(RecordedTBcasesDHIS[iy] * TBcaseAdj2), 2.0) / ErrorVar);
+	if (TBcalibPostCOVID == 1) {
+		for (iy = 0; iy < 6; iy++) {
+			TempLogL += -0.5 * (log(2.0 * 3.141592654 * ErrorVar) + pow(log(ModelTBcasesDHIS[iy]) -
+				log(RecordedTBcasesDHIS[iy] * TBcaseAdj2), 2.0) / ErrorVar);
+		}
 	}
 
 	if (FixedUncertainty == 1) {
@@ -23570,29 +23581,43 @@ double CalcAdultTBlabDiagLogL()
 	int iy;
 	double TempLogL, ModelAdj, Temp1, Temp2, ErrorVar;
 
-	// Likelihood for 2004-2012 period
-	ErrorVar = pow(0.2, 2.0); // Previously 0.01
 	TempLogL = 0.0;
-	for (iy = 0; iy < 9; iy++) {
-		Temp1 = log(0.5 * (ModelTBtests[iy + 18] + ModelTBtests[iy + 19])) - log(RecordedTBlabA[iy] *
-			0.85 / (1.0 - PrivateTBdiagPropn));
-		TempLogL += -0.5 * (log(2.0 * 3.141592654 * ErrorVar) + pow(Temp1, 2.0) / ErrorVar);
+
+	// Likelihood for 2004-2012 period
+	if (TBcalibPreCOVID == 1) {
+		ErrorVar = pow(0.2, 2.0); // Previously 0.01
+		for (iy = 0; iy < 9; iy++) {
+			Temp1 = log(0.5 * (ModelTBtests[iy + 18] + ModelTBtests[iy + 19])) - log(RecordedTBlabA[iy] *
+				0.85 / (1.0 - PrivateTBdiagPropn));
+			TempLogL += -0.5 * (log(2.0 * 3.141592654 * ErrorVar) + pow(Temp1, 2.0) / ErrorVar);
+		}
 	}
 
 	// Likelihood for 2013-2016 period
-	ErrorVar = pow(0.09, 2.0);
-	for (iy = 9; iy < 13; iy++) {
-		Temp1 = log(0.5 * (ModelTBtests[iy + 18] + ModelTBtests[iy + 19])) - log(RecordedTBlabA[iy] *
-			0.85 / (1.0 - PrivateTBdiagPropn));
-		TempLogL += -0.5 * (log(2.0 * 3.141592654 * ErrorVar) + pow(Temp1, 2.0) / ErrorVar);
+	if (TBcalibPreCOVID == 1) {
+		ErrorVar = pow(0.09, 2.0);
+		for (iy = 9; iy < 13; iy++) {
+			Temp1 = log(0.5 * (ModelTBtests[iy + 18] + ModelTBtests[iy + 19])) - log(RecordedTBlabA[iy] *
+				0.85 / (1.0 - PrivateTBdiagPropn));
+			TempLogL += -0.5 * (log(2.0 * 3.141592654 * ErrorVar) + pow(Temp1, 2.0) / ErrorVar);
+		}
 	}
 
 	// Likelihood for 2018-2025 period
 	ErrorVar = pow(0.09, 2.0); // Previously 0.01
-	for (iy = 13; iy < 21; iy++) {
-		Temp1 = log(0.5 * (ModelTBtests[iy + 19] + ModelTBtests[iy + 20])) - log(RecordedTBlabA[iy] *
-			0.85 / (1.0 - PrivateTBdiagPropn));
-		TempLogL += -0.5 * (log(2.0 * 3.141592654 * ErrorVar) + pow(Temp1, 2.0) / ErrorVar);
+	if (TBcalibPreCOVID == 1) {
+		for (iy = 13; iy < 15; iy++) {
+			Temp1 = log(0.5 * (ModelTBtests[iy + 19] + ModelTBtests[iy + 20])) - log(RecordedTBlabA[iy] *
+				0.85 / (1.0 - PrivateTBdiagPropn));
+			TempLogL += -0.5 * (log(2.0 * 3.141592654 * ErrorVar) + pow(Temp1, 2.0) / ErrorVar);
+		}
+	}
+	if (TBcalibPostCOVID == 1) {
+		for (iy = 15; iy < 21; iy++) {
+			Temp1 = log(0.5 * (ModelTBtests[iy + 19] + ModelTBtests[iy + 20])) - log(RecordedTBlabA[iy] *
+				0.85 / (1.0 - PrivateTBdiagPropn));
+			TempLogL += -0.5 * (log(2.0 * 3.141592654 * ErrorVar) + pow(Temp1, 2.0) / ErrorVar);
+		}
 	}
 
 	if (FixedUncertainty == 1) { TBlogL.out[CurrSim - 1][3] = TempLogL; }
