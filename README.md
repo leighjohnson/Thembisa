@@ -2,7 +2,7 @@
 
 This repository contains code and supporting files for the Thembisa HIV/TB model, developed by Prof Leigh Johnson, Prof Rob Dorrington, and Dr Mmamapudi Kubjane. Thembisa is a mathematical model of the South African HIV epidemic, designed to answer policy questions relating to HIV prevention and treatment. Thembisa is also a demographic projection model and a source of demographic statistics. Recently the model has also been extended to include tuberculosis.
 
-This project uses HIV version 4.8 and TB version 2.1 and will be updated as code becomes available from the developers. More details can be found at the official [Thembisa website](https://www.thembisa.org/).
+This project uses HIV version 5.0 and TB version 2.1 and will be updated as code becomes available from the developers. More details can be found at the official [Thembisa website](https://www.thembisa.org/).
 
 **Note**: If you are a direct collaborator on the project, please follow the instructions set out in the "Collaborators" section below.
 
