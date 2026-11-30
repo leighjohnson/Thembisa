@@ -41,13 +41,13 @@ PropFastProg 0.05
 Reactivation 0.001
 0.00100
 MortalitySmPos
-0.1074
+0.0843
 MortalitySmNeg
-0.0269
+0.0211
 NaturalRecSmPos
 0.0746
 NaturalRecSmNeg 0.2241
-0.208
+0.272
 PartialImmunHIVneg
 0.72
 DurSTpostRxRisk
@@ -59,13 +59,13 @@ PastTBfactor
 RR_TBadultM
 1.20
 RR_TBalcohol
-3.03
+2.36
 RR_TBdiabetes
 3.59
 RR_TBcurrSmoke
 1.47
 RR_TBsmoke10yr
-1.201
+1.172
 RR_TBlowBMI
 1.80
 RRsmoking2016
@@ -85,7 +85,7 @@ RR_TBtreatedHIV 0.83
 RR_TBmortPer50CD4
 0.886
 RR_TBmortTreatedHIV
-0.947
+0.842
 RR_TBmortPer10yrAge 1.39
 1.35
 RRnatRecPer100CD4increase
@@ -93,7 +93,7 @@ RRnatRecPer100CD4increase
 RRimmunePer100CD4increase
 1.10
 HealthSeekingTB 1.39
-1.46
+1.30
 HealthSeekingGen (DHS 1998, 2003)
 1.004
 HealthSeekingTBLS (2011 GHS)
@@ -111,7 +111,7 @@ RRsymptomsSmPos 1.62 (Onozaki)
 RRscreenSymptomsBase (Chihota 2015, Kweza 2018, Claassens 2013) 8.71
 11.10
 RRscreenSymptomsUlt (Chihota 2015, Kweza 2018, Claassens 2013)
-4.417
+5.622
 EffectScreenRate2
 -4.92
 RRscreenF 0.64
@@ -121,7 +121,7 @@ TBtestYear
 PrivateTBdiagPropn
 0.15
 RecordedTB80sAdj
-0.864
+0.814
 UltTBsymptomScreen
 0.12
 RatioSymptomToMicroScreen
@@ -160,7 +160,7 @@ InitialLTFU (meta-regression)
 0.215	0.176
 EmpiricRx (wild guesses)
 0.0000	0.0021
-0.0001	0.0243
+0.0001	0.0149
 EmpiricRxNeg (wild guesses)
 0.0000	0.0089
 0.0004	0.2822
@@ -179,7 +179,7 @@ ProbDSTifFailingRx1, ProbDSTifFailingRx2, ProbDSTifFailingRx3 (previous defaults
 RR_DSTdropout 0.50
 0.549
 AnnMortTB_Rx (ETR, Osman 2021)
-0.065	0.065
+0.081	0.081
 ExcessMort1stMoTB_Rx
 1.67
 RatioMinToBaseTBmort

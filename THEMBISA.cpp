@@ -13855,6 +13855,17 @@ void TBresultsAtStartOfYr2()
 		}
 	}
 
+	// LTBI prevalence
+	if (CalibLTBIprev == 1 && CurrYear == 2015) {
+		temp1 = 0.0;
+		temp2 = 0.0;
+		for (ia = 5; ia < 40; ia++) {
+			temp1 += TBsuscepM.Total[ia] + TBsuscepF.Total[ia];
+			temp2 += TotalPop[ia + 10][0] + TotalPop[ia + 10][1];
+		}
+		LTBIprev2015 = 1.0 - temp1 / temp2;
+	}
+
 	// Untreated TB
 	temp1 = 0.0;
 	temp2 = 0.0;
@@ -20144,6 +20155,8 @@ void CalcLikelihood()
 			LogLikelihood += CalcTB_HIV_ORlogL();}
 		if (CalibPHCvisits == 1) {
 			LogLikelihood += CalcPHC_TBlogL();}
+		if (CalibLTBIprev == 1) {
+			LogLikelihood += CalcLTBIprevLogL(); }
 	}
 	else{
 		if (CalibAdultPrev == 1 || CalibYouthPrev == 1){
@@ -23852,6 +23865,16 @@ double CalcPHC_TBlogL()
 	TempLogL += -0.5 * (log(2.0 * 3.141592654 * pow(0.052, 2.0)) +
 		pow((0.750 - ModelPublic)/0.052, 2.0));
 	
+	return TempLogL;
+}
+
+double CalcLTBIprevLogL()
+{
+	double TempLogL;
+	
+	TempLogL = -0.5 * (log(2.0 * 3.141592654 * pow(0.064, 2.0)) +
+		pow((0.463 - LTBIprev2015) / 0.064, 2.0));
+
 	return TempLogL;
 }
 

@@ -76,20 +76,21 @@ const int CalibMarriageData = 0; ///< 1 = calibrate to marriage data
 const int CalibANC_ART = 0; ///< 1 = calibrate to % of HIV+ ANC attenders previously on ART
 const int CalibAHDpaedART = 0; ///< 1 = calibrate to % of kids starting ART w severe immunodeficiency
 
-const int TBcalibPreCOVID = 1; ///< 1 means include data from pre-2020 
+const int TBcalibPreCOVID = 0; ///< 1 means include data from pre-2020 
 const int TBcalibPostCOVID = 0; ///< 1 means include data from 2020 onwards
-const int CalibTBdeathsA = 1; ///< 1 = calibrate to recorded TB deaths in adults
-const int CalibTBdeathsPLHIV = 1; ///< 1 = calibrate to expected TB deaths in HIV-pos adults
-const int CalibETRdeathsA = 1; ///< 1 = calibrate to recorded death rate in treated TB patients
-const int CalibTBcasesA = 1; ///< 1 = calibrate to recorded # treated TB cases in adults
-const int CalibTBdiagnosesA = 1; ///< 1 = calibrate to adult TB microbiological tests
-const int CalibHIVprevETR = 1; ///< 1 = calibrate to HIV prev data in adult TB cases
+const int CalibTBdeathsA = 0; ///< 1 = calibrate to recorded TB deaths in adults
+const int CalibTBdeathsPLHIV = 0; ///< 1 = calibrate to expected TB deaths in HIV-pos adults
+const int CalibETRdeathsA = 0; ///< 1 = calibrate to recorded death rate in treated TB patients
+const int CalibTBcasesA = 0; ///< 1 = calibrate to recorded # treated TB cases in adults
+const int CalibTBdiagnosesA = 0; ///< 1 = calibrate to adult TB microbiological tests
+const int CalibHIVprevETR = 0; ///< 1 = calibrate to HIV prev data in adult TB cases
 const int CalibTBprev = 1; ///< 1 = calibrate to adult TB prevalence survey data
 const int CalibRifResPropn = 0; ///< 1 = calibrate to % of TB cases that are rifampicin-resistant
 const int CalibSmPosHH = 0; ///< 1 = calibrate to TB prevalence survey data on smear-pos propn
 const int CalibRRscreen = 0; ///< 1 = calibrate to RR screening in TB symptomatic patients
-const int CalibTB_HIV_OR = 1; ///< 1 = calibrate to odds ratios of HIV-TB associations
+const int CalibTB_HIV_OR = 0; ///< 1 = calibrate to odds ratios of HIV-TB associations
 const int CalibPHCvisits = 0; ///< 1 = calibrate to data on # of PHC visits, % due to TB symptoms
+const int CalibLTBIprev = 1; ///< 1 = calibrate to LTBI prevalence estimate
 
 //=============================================================================
 ///< Parameters in the 'AdultAssumps' file
@@ -692,6 +693,7 @@ double TotTUTTtests; ///< Total Xpert tests performed under TUTT
 double TotTUTTdiag; ///< Total diagnoses under TUTT
 double TotTUTTtestsART; ///< Total Xpert tests performed under TUTT for ART patients
 double TotTUTTdiagART; ///< Total diagnoses under TUTT for ART patients
+double LTBIprev2015; ///< Mtb prevalence in 15-49 year olds in 2015
 
 //==================================================================================
 ///< Parameters and arrays for age/sex-specific outputs (formerly 'Population' sheet)
@@ -1496,14 +1498,14 @@ double TBprev2018[2]; ///< Modelled pulmonary TB prevalence in 2018, by sex
 ///< Priors and likelihood
 
 double LogLikelihood;
-const int MCMCdim = 13; ///< Number of parameters in uncertainty analysis
+const int MCMCdim = 2; ///< Number of parameters in uncertainty analysis
 const int MaxPriors = 65; ///< Number of input rows in Priors file (149 for HIV, 65 for TB)
 int InclPriors[MaxPriors][2]; ///< Indicator of which priors are included (1st index) and if
 							  ///< included their index in MCMCdim (2nd index)
 double RandPrior[MCMCdim]; ///< Random numbers used to sample from prior in current simulation
 double Cholesky1[MCMCdim][MCMCdim];
 double Covariance[MCMCdim][MCMCdim]; ///< The covariance matrix for the MCMC parameters
-const int InitSample = 10000;
+const int InitSample = 2000;
 const int ResampleSize = 1000;
 int SampleID[ResampleSize];
 int CurrSim;
@@ -1514,7 +1516,7 @@ double temp[ResampleSize][41]; ///< Previously local to the SampleInput function
 const int IMISind=1; ///< 0 = no IMIS; 1 = IMIS
 const int IMISsteps=200; ///< max # steps in IMIS algorithm
 const int StepSample=1000; ///< # additional simulations at each IMIS step after the first
-const int TotalSimulations=209000; ///< Must be = InitSample + StepSample * (IMISsteps - 1)
+const int TotalSimulations=201000; ///< Must be = InitSample + StepSample * (IMISsteps - 1)
 const int ImportanceSamplingStep1=0; ///< 1 if importance sampling is used in step 1, 0 otherwise
 int CurrIMISstep; ///< indicates current position in IMIS algorithm
 double LogLxWeight[TotalSimulations]; ///< Log of (likelihood * importance ratio)
@@ -2003,6 +2005,7 @@ double CalcSmPosHHlogL();
 double CalcRRscreenLogL();
 double CalcTB_HIV_ORlogL();
 double CalcPHC_TBlogL();
+double CalcLTBIprevLogL();
 void SimulateTBparams();
 
 ///< IMIS functions
