@@ -15935,8 +15935,8 @@ void CalcTBscreenPropn()
 {
 	int iy, ia, ig, is, ia2;
 	double SmPosTB[2][3], SmNegTB[2][3], NonTBpop[2][3]; // Population totals stratified by sex and HIV status
-	double temp1, temp2, temp3, temp4, temp5, HIVeffect[2], SexEffect[2], AdjF;
-	double ScreenTemp[2], Sensitivity, temp1a, temp1b, temp2a, temp2b, Growth;
+	double temp1, temp2, temp3, temp4, temp5, temp6, HIVeffect[2], SexEffect[2], AdjF;
+	double ScreenTemp[2], Sensitivity, SensitivityPos, temp1a, temp1b, temp2a, temp2b, Growth;
 	double PropnSymptomCheck[2]; // In people seeking Rx for TB symptoms and those seeking Rx for other conditions
 
 	iy = CurrYear - StartYear;
@@ -16036,6 +16036,7 @@ void CalcTBscreenPropn()
 		}
 	}
 	Sensitivity = Sensitivity / temp2;
+	Growth = 1.0;
 	if (iy > 0) {
 		if (TotSmPosTB[iy] > 0.0 && TotSmPosTB[iy - 1] > 0.0) {
 			Growth = pow(TotSmPosTB[iy] / TotSmPosTB[iy - 1], 0.5);
@@ -16077,6 +16078,17 @@ void CalcTBscreenPropn()
 	TBsymptomScreened2[iy] = TBsymptomScreened[iy] / RRscreenSymptoms;
 	ModelTBtests[iy] = (temp1 + temp2) * TBsymptomScreened[iy];
 	ModelTBdiag[iy] = temp2 * Sensitivity * TBsymptomScreened[iy];
+	// Corresponding code for PLHIV
+	temp5 = (NonTBpop[0][1] + NonTBpop[1][1] * SexEffect[1]) * (HealthSeekingGen * 
+		Cough2wkGen / RRscreenSymptoms + HealthSeekingTBLS) * HIVeffect[1];
+	temp6 = (SmNegTB[0][1] + SmNegTB[1][1] * SexEffect[1] + (SmPosTB[0][1] + SmPosTB[1][1] * 
+		SexEffect[1]) * RRsymptomsSmPos) * (HealthSeekingGen * Cough2wkActiveSmNeg /
+		RRscreenSymptoms + HealthSeekingTB) * HIVeffect[1];
+	SensitivityPos = ((SmNegTB[0][1] + SmNegTB[1][1] * SexEffect[1]) * CurrSeTB[0][1] + 
+		(SmPosTB[0][1] + SmPosTB[1][1] * SexEffect[1]) * RRsymptomsSmPos * CurrSeTB[1][1]) *
+		(HealthSeekingGen * Cough2wkActiveSmNeg / RRscreenSymptoms + HealthSeekingTB) * HIVeffect[1];
+	ModelTBtestsHIV[iy] = (temp5 + temp6 * Growth) * TBsymptomScreened[iy];
+	ModelTBdiagHIV[iy] = SensitivityPos * Growth * TBsymptomScreened[iy];
 	if (FixedUncertainty == 1) {
 		TotalScreens.out[CurrSim - 1][iy] = ModelTBtests[iy];
 		CultureConfirmTests.out[CurrSim - 1][iy] = temp3 * TBsymptomScreened[iy];
@@ -16283,7 +16295,7 @@ void CalcTBscreenPropn()
 		}
 	}
 
-	// Calculate tests and diagnoses in ART-experienced adults
+	// Calculate tests and diagnoses in ART-experienced and HIV+ adults
 	// Using the same code as before, but slightly simplified
 	if (FixedUncertainty == 1) { // Modify condition if we decide to use the NICD testing yield data in calibration.
 		for (ia = 5; ia < 81; ia++) {
@@ -16340,10 +16352,12 @@ void CalcTBscreenPropn()
 				RRsymptomsSmPos) * (HealthSeekingGen * Cough2wkActiveSmNeg / RRscreenSymptoms +
 				HealthSeekingTB) * RRhealthSeekingHIV * SexEffect[ig];
 		}
-		ModelTBdiagART[iy] = Sensitivity * TBsymptomScreened[iy];
-		ModelTBtestsART[iy] = (temp1 + temp2) * TBsymptomScreened[iy];
+		ModelTBdiagART[iy] = Sensitivity * Growth * TBsymptomScreened[iy];
+		ModelTBtestsART[iy] = (temp1 + temp2 * Growth) * TBsymptomScreened[iy];
 		if (RateART_TBscreened[iy] > 0.0) {
+			ModelTBdiagHIV[iy] += TotTUTTdiagART;
 			ModelTBdiagART[iy] += TotTUTTdiagART;
+			ModelTBtestsHIV[iy] += TotTUTTtestsART;
 			ModelTBtestsART[iy] += TotTUTTtestsART;
 		}
 	}
@@ -18767,9 +18781,10 @@ void TBresultsAtEndOfYr()
 			NewRxAdultTBscreenD2D.out[CurrSim - 1][iy] / ((1.0 - CurrInitLTFU) * HHcontactRxUptake);
 		TBtestingYield.out[CurrSim - 1][iy] = TotLabDiagAllTBscreening.out[CurrSim - 1][iy] /
 			ModelTBtests[iy];
+		TBtestingYieldHIV.out[CurrSim - 1][iy] = ModelTBdiagHIV[iy] / ModelTBtestsHIV[iy];
 		TBtestingYieldART.out[CurrSim - 1][iy] = ModelTBdiagART[iy] / ModelTBtestsART[iy];
-		TBtestingYieldNoART.out[CurrSim - 1][iy] = (ModelTBdiag[iy] - ModelTBdiagART[iy]) /
-			(ModelTBtests[iy] - ModelTBtestsART[iy]);
+		TBtestingYieldNoHIV.out[CurrSim - 1][iy] = (ModelTBdiag[iy] - ModelTBdiagHIV[iy]) /
+			(ModelTBtests[iy] - ModelTBtestsHIV[iy]);
 		TotNewRxAdultTBfalsePos.out[CurrSim - 1][iy] = NewRxAdultTBfalsePos.out[CurrSim - 1][iy] +
 			FalsePosRx[0] + FalsePosRx[1] + FalsePosRx[2] + FalsePosRx[3];
 		LabDiagFalsePosActive[iy] = ((FalsePosRx[0] + FalsePosRx[3])/(HHcontactRxUptake) + FalsePosRx[1] + 
@@ -19959,8 +19974,9 @@ void GetAddedTBoutputs(const char* filout)
 	HIVprevNewRxTB_M.GetMeans();
 	HIVprevNewRxTB_F.GetMeans();
 	TBtestingYield.GetMeans();
+	TBtestingYieldHIV.GetMeans();
 	TBtestingYieldART.GetMeans();
-	TBtestingYieldNoART.GetMeans();
+	TBtestingYieldNoHIV.GetMeans();
 	TreatedTB15to24.GetMeans();
 	NewRxAdultTB_M.GetMeans();
 	NewRxAdultTB_F.GetMeans();
