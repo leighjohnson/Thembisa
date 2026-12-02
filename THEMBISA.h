@@ -84,13 +84,13 @@ const int CalibETRdeathsA = 0; ///< 1 = calibrate to recorded death rate in trea
 const int CalibTBcasesA = 0; ///< 1 = calibrate to recorded # treated TB cases in adults
 const int CalibTBdiagnosesA = 0; ///< 1 = calibrate to adult TB microbiological tests
 const int CalibHIVprevETR = 0; ///< 1 = calibrate to HIV prev data in adult TB cases
-const int CalibTBprev = 1; ///< 1 = calibrate to adult TB prevalence survey data
+const int CalibTBprev = 0; ///< 1 = calibrate to adult TB prevalence survey data
 const int CalibRifResPropn = 0; ///< 1 = calibrate to % of TB cases that are rifampicin-resistant
 const int CalibSmPosHH = 0; ///< 1 = calibrate to TB prevalence survey data on smear-pos propn
 const int CalibRRscreen = 0; ///< 1 = calibrate to RR screening in TB symptomatic patients
 const int CalibTB_HIV_OR = 0; ///< 1 = calibrate to odds ratios of HIV-TB associations
 const int CalibPHCvisits = 0; ///< 1 = calibrate to data on # of PHC visits, % due to TB symptoms
-const int CalibLTBIprev = 1; ///< 1 = calibrate to LTBI prevalence estimate
+const int CalibLTBIprev = 0; ///< 1 = calibrate to LTBI prevalence estimate
 const int CalibTBtestYield = 1; ///< 1 = calibrate to NICD testing yield data, by HIV status
 
 //=============================================================================
@@ -1500,8 +1500,8 @@ double TBprev2018[2]; ///< Modelled pulmonary TB prevalence in 2018, by sex
 ///< Priors and likelihood
 
 double LogLikelihood;
-const int MCMCdim = 2; ///< Number of parameters in uncertainty analysis
-const int MaxPriors = 65; ///< Number of input rows in Priors file (149 for HIV, 65 for TB)
+const int MCMCdim = 10; ///< Number of parameters in uncertainty analysis
+const int MaxPriors = 66; ///< Number of input rows in Priors file (149 for HIV, 65 for TB)
 int InclPriors[MaxPriors][2]; ///< Indicator of which priors are included (1st index) and if
 							  ///< included their index in MCMCdim (2nd index)
 double RandPrior[MCMCdim]; ///< Random numbers used to sample from prior in current simulation

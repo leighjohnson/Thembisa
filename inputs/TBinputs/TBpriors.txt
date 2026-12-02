@@ -6,17 +6,17 @@
 3. Annual rate of reactivation in HIV-negative individuals
 0	1	25.0	16666.7
 4. Relative rate of TB incidence per 100 increase in CD4
-0	0	19.52	7.974
+1	0	19.52	7.974
 5. Relative rate of TB incidence on ART (controlling for CD4)
-0	0	49.05	11.51
+1	0	49.05	11.51
 6. Reduction in TB incidence in previously-infected individuals (HIV-neg)
 0	0	12.32	3.27
 7. Relative rate of immunity to TB per 100-cell increase in CD4
-0	1	484.0	440.0
+1	1	484.0	440.0
 8. Annual recovery rate in smear-positive TB
 0	1	20.25	225.0
 9. Annual recovery rate in smear-negative TB
-0	1	12.96	72.0
+1	1	12.96	72.0
 10. Relative infectivity of smear-negative TB
 0	0	1.83	5.50
 11. Rate of relapse in immediate post-treatment state
@@ -34,7 +34,7 @@
 17. Relative rate of TB mortality if on ART
 0	0	20.72	6.95
 18. Annual rate of health seeking in males with smear-neg TB
-0	1	19.07	8.91
+1	1	19.07	8.91
 19. Annual rate of health seeking in males in the general population
 0	1	5.29	4.60
 20. Annual rate of health seeking in males due to TB-like symptoms
@@ -60,7 +60,7 @@
 30. Proportion of incident TB cases in HIV-negative adults that are smear-positive
 0	0	12.46	11.50
 31. Relative rate of health seeking in HIV-pos adults, compared to HIV-neg adults
-0	1	6.25	1.25
+1	1	6.25	1.25
 32. RR of screening in TB patients seeking Rx for TB symptoms, compared to those seeking Rx for other conditions (low screening, RRscreenSymptomsBase)
 0	1	12.14	1.394
 33. Reduction in empirical Rx (after a negative screen) due to Xpert
@@ -70,7 +70,7 @@
 35. Prevalence of cough >2 weeks in people with smear-negative TB
 0	0	3.00	12.00
 36. RR of screening in TB patients seeking Rx for TB symptoms, compared to those seeking Rx for other conditions (high screening, RRscreenSymptomsUlt)
-0	1	11.11	2.78
+1	1	11.11	2.78
 37. RR - 1 for effect of risky drinking on TB incidence
 0	1	8.91	4.59
 38. RR - 1 for effect of diabetes on TB incidence
@@ -129,3 +129,5 @@
 0	2	0.00	0.50
 65. Ultimate TUTT screening freq in ART patients
 0	1	1.44	4.80
+66. RR natural recovery per 100 increase in CD4
+1	1	4.00	20.0

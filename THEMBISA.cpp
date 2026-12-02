@@ -24165,6 +24165,9 @@ void SimulateTBparams()
 			RateART_TBscreened[iy] = RateART_TBscreened[40];
 		}
 	}
+	if (InclPriors[65][0] == 1) {
+		RRnatRecPer100CD4increase = SamplePrior(65) + 1.0;
+	}
 	RRcontactPre2000 = 1.0;
 
 	// Set empirical treatment parameters
@@ -25923,6 +25926,9 @@ void SimulateTBparamsIMIS()
 		for (iy = 41; iy < 86; iy++) {
 			RateART_TBscreened[iy] = RateART_TBscreened[40];
 		}
+	}
+	if (InclPriors[65][0] == 1) {
+		RRnatRecPer100CD4increase = GetParameter(65) + 1.0;
 	}
 	RRcontactPre2000 = 1.0;
 
