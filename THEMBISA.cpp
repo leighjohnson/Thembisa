@@ -5618,7 +5618,7 @@ void ReadTB_ETRdata()
 
 void ReadTBlabDiag()
 {
-	int ia, iy;
+	int ih, iy;
 	ifstream file;
 	string InputFile = "./inputs/TBinputs/TBlabTests.txt";
 
@@ -5637,6 +5637,13 @@ void ReadTBlabDiag()
 	file.ignore(255, '\n');
 	for (iy = 0; iy < 11; iy++) {
 		file >> TotRifResDiagnosed[iy];
+	}
+	file.ignore(255, '\n');
+	file.ignore(255, '\n');
+	for (ih = 0; ih < 2; ih++) {
+		for (iy = 0; iy < 13; iy++) {
+			file >> NICDtestingYield[iy][ih];
+		}
 	}
 	file.close();
 }
@@ -16308,7 +16315,7 @@ void CalcTBscreenPropn()
 
 	// Calculate tests and diagnoses in ART-experienced and HIV+ adults
 	// Using the same code as before, but slightly simplified
-	if (FixedUncertainty == 1) { // Modify condition if we decide to use the NICD testing yield data in calibration.
+	if (FixedUncertainty == 1 || CalibTBtestYield == 1) { 
 		for (ia = 5; ia < 81; ia++) {
 			temp1 = 0.0;
 			temp2 = 0.0;
@@ -20124,6 +20131,8 @@ void CalcLikelihood()
 		LogLikelihood += CalcHIVprevETRlogL();}
 	if (CalibTBprev == 1 && TBcalibPreCOVID == 1) {
 		LogLikelihood += CalcTBprevLogL();}
+	if (CalibTBtestYield == 1 ) {
+		LogLikelihood += CalcTBtestYieldLogL();}
 	if (ProvModel == 0){
 		if (CalibPaedPrev == 1){
 			LogLikelihood += CalcPaedPrevLogL();}
@@ -23691,7 +23700,8 @@ double CalcTBprevLogL()
 	TempLogL = 0.0;
 	if (ProvModel == 0) {
 		for (ig = 0; ig < 2; ig++) {
-			ErrorVar = 0.2 * pow(TBprevSurveySE[ig] / (TBprevSurvey[ig] * (1.0 - TBprevSurvey[ig])), 2.0);
+			ErrorVar = pow(TBprevSurveySE[ig] / (TBprevSurvey[ig] * (1.0 - TBprevSurvey[ig])), 2.0);
+			//ErrorVar = 0.2 * pow(TBprevSurveySE[ig] / (TBprevSurvey[ig] * (1.0 - TBprevSurvey[ig])), 2.0);
 			Temp1 = TBprev2018[ig];
 			Temp2 = log(Temp1 / (1.0 - Temp1)) - log(TBprevSurvey[ig] / (1.0 - TBprevSurvey[ig]));
 			TempLogL += -0.5 * (log(2.0 * 3.141592654 * ErrorVar) + pow(Temp2, 2.0) / ErrorVar);
@@ -23704,7 +23714,7 @@ double CalcTBprevLogL()
 		TempLogL += -0.5 * (log(2.0 * 3.141592654 * ErrorVar) + pow(Temp2, 2.0) / ErrorVar);
 	}
 	if (FixedUncertainty == 1) { TBlogL.out[CurrSim - 1][4] = TempLogL; }
-
+	
 	return TempLogL;
 }
 
@@ -23874,6 +23884,37 @@ double CalcLTBIprevLogL()
 	
 	TempLogL = -0.5 * (log(2.0 * 3.141592654 * pow(0.064, 2.0)) +
 		pow((0.463 - LTBIprev2015) / 0.064, 2.0));
+
+	return TempLogL;
+}
+
+double CalcTBtestYieldLogL()
+{
+	double temp1, ModelLogit, NICDlogit, ModelVar, TempLogL;
+	int ih, iy;
+
+	ModelVar = 0.1;
+
+	// Calculate likelihood for % of PHC visits due to TB symptoms
+	TempLogL = 0.0;
+	for (ih = 0; ih < 2; ih++) {
+		for (iy = 0; iy < 13; iy++) {
+			if (ih == 0) {
+				temp1 = 0.5 * (((ModelTBdiag[iy + 27] - ModelTBdiagHIV[iy + 27]) / (ModelTBtests[iy + 27] - 
+					ModelTBtestsHIV[iy + 27])) + ((ModelTBdiag[iy + 28] - ModelTBdiagHIV[iy + 28]) /
+					(ModelTBtests[iy + 28] - ModelTBtestsHIV[iy + 28])));
+			}
+			else {
+				temp1 = 0.5 * ((ModelTBdiagHIV[iy + 27] / ModelTBtestsHIV[iy + 27]) +
+					(ModelTBdiagHIV[iy + 28] / ModelTBtestsHIV[iy + 28]));
+			}
+			ModelLogit = log(temp1 / (1.0 - temp1));
+			NICDlogit = log(NICDtestingYield[iy][ih] / (1.0 - NICDtestingYield[iy][ih]));
+			TempLogL += -0.5 * (log(2.0 * 3.141592654 * ModelVar) +
+				pow(NICDlogit - ModelLogit, 2.0) / ModelVar);
+		}
+	}
+	cout << "TempLogL: "<< TempLogL <<endl;
 
 	return TempLogL;
 }

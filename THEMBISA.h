@@ -76,7 +76,7 @@ const int CalibMarriageData = 0; ///< 1 = calibrate to marriage data
 const int CalibANC_ART = 0; ///< 1 = calibrate to % of HIV+ ANC attenders previously on ART
 const int CalibAHDpaedART = 0; ///< 1 = calibrate to % of kids starting ART w severe immunodeficiency
 
-const int TBcalibPreCOVID = 0; ///< 1 means include data from pre-2020 
+const int TBcalibPreCOVID = 1; ///< 1 means include data from pre-2020 
 const int TBcalibPostCOVID = 0; ///< 1 means include data from 2020 onwards
 const int CalibTBdeathsA = 0; ///< 1 = calibrate to recorded TB deaths in adults
 const int CalibTBdeathsPLHIV = 0; ///< 1 = calibrate to expected TB deaths in HIV-pos adults
@@ -91,6 +91,7 @@ const int CalibRRscreen = 0; ///< 1 = calibrate to RR screening in TB symptomati
 const int CalibTB_HIV_OR = 0; ///< 1 = calibrate to odds ratios of HIV-TB associations
 const int CalibPHCvisits = 0; ///< 1 = calibrate to data on # of PHC visits, % due to TB symptoms
 const int CalibLTBIprev = 1; ///< 1 = calibrate to LTBI prevalence estimate
+const int CalibTBtestYield = 1; ///< 1 = calibrate to NICD testing yield data, by HIV status
 
 //=============================================================================
 ///< Parameters in the 'AdultAssumps' file
@@ -1483,6 +1484,7 @@ double Recorded2ndLineTB[13]; ///< Reported # patients starting 2nd-line TB trea
 double SmPosStudyDetails[4][3]; ///< Details of household surveys measuring % of TB that is smear-pos
 double RRscreenStudyDetails[4][3]; ///< Details of surveys measuring RR screening in symptomatic TB
 double TB_HIV_ORdetails[10][3]; ///< Details of surveys measuring HIV-TB association
+double NICDtestingYield[13][2]; ///< TB testing yield by year and HIV status
 
 const int nPHCstudies = 7;
 double PHCvisitsTB_SxDetails[nPHCstudies + 1][2]; ///< Studies: % of people attending PHC due to TB symptoms
@@ -2006,6 +2008,7 @@ double CalcRRscreenLogL();
 double CalcTB_HIV_ORlogL();
 double CalcPHC_TBlogL();
 double CalcLTBIprevLogL();
+double CalcTBtestYieldLogL();
 void SimulateTBparams();
 
 ///< IMIS functions
