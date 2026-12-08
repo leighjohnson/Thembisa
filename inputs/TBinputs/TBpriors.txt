@@ -131,3 +131,5 @@
 0	1	1.44	4.80
 66. RR natural recovery per 100 increase in CD4
 1	1	4.00	20.0
+67. Multiplier to original 0.8% initial TB prevalence
+1	1	16.00	16.00

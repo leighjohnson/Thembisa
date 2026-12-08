@@ -1053,6 +1053,7 @@ double InitActiveTBsmPos[2]; ///< Propn of active TB that is initially smear-pos
 double InitPreviousTB[6][2]; ///< History of previously treated TB, by age & sex
 double InitLTBI[2];
 double InitLTBIscaling;
+double InitTBscaling; ///< Ratio of initial prevalence to 0.8% assumed originally
 double InitRR_TBprev; ///< Initial % of TB cases that are rifampicin-resistant
 
 ///< Variables/intermediate outputs that are calculated

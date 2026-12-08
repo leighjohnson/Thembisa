@@ -4923,6 +4923,9 @@ void ReadInitTB()
 	file >> InitLTBIscaling;
 	file.ignore(255, '\n');
 	file.ignore(255, '\n');
+	file >> InitTBscaling;
+	file.ignore(255, '\n');
+	file.ignore(255, '\n');
 	file >> InitRR_TBprev;
 	file.close();
 }
@@ -6154,13 +6157,13 @@ void InitializeTBprofiles()
 			c = ia * 5;
 			d = (ia + 1) * 5;
 			for (ii = c; ii < d; ii++) {
-				InitPropnSmPos[ii][ig] = InitialActiveTB[ia][ig] * InitActiveTBsmPos[0];
-				InitPropnSmNeg[ii][ig] = InitialActiveTB[ia][ig] * (1.0 - InitActiveTBsmPos[0]);
+				InitPropnSmPos[ii][ig] = InitialActiveTB[ia][ig] * InitTBscaling * InitActiveTBsmPos[0];
+				InitPropnSmNeg[ii][ig] = InitialActiveTB[ia][ig] * InitTBscaling * (1.0 - InitActiveTBsmPos[0]);
 			}
 		}
 		for (ii = 75; ii < 91; ii++) {
-			InitPropnSmPos[ii][ig] = InitialActiveTB[15][ig] * InitActiveTBsmPos[0];
-			InitPropnSmNeg[ii][ig] = InitialActiveTB[15][ig] * (1.0 - InitActiveTBsmPos[0]);
+			InitPropnSmPos[ii][ig] = InitialActiveTB[15][ig] * InitTBscaling * InitActiveTBsmPos[0];
+			InitPropnSmNeg[ii][ig] = InitialActiveTB[15][ig] * InitTBscaling * (1.0 - InitActiveTBsmPos[0]);
 		}
 	}
 
@@ -24179,6 +24182,9 @@ void SimulateTBparams()
 	if (InclPriors[65][0] == 1) {
 		RRnatRecPer100CD4increase = SamplePrior(65) + 1.0;
 	}
+	if (InclPriors[66][0] == 1) {
+		InitTBscaling = SamplePrior(66);
+	}
 	RRcontactPre2000 = 1.0;
 
 	// Set empirical treatment parameters
@@ -25940,6 +25946,9 @@ void SimulateTBparamsIMIS()
 	}
 	if (InclPriors[65][0] == 1) {
 		RRnatRecPer100CD4increase = GetParameter(65) + 1.0;
+	}
+	if (InclPriors[66][0] == 1) {
+		InitTBscaling = GetParameter(66);
 	}
 	RRcontactPre2000 = 1.0;
 

@@ -28,5 +28,7 @@ Latent TB parameters
 0.49	0.08
 Latent TB scaling factor 
 1.00
+Active TB scaling factor 
+1.00
 Initial % of TB cases that are rif resistant 0.018
 0.018
