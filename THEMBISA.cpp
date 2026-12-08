@@ -23891,14 +23891,26 @@ double CalcLTBIprevLogL()
 double CalcTBtestYieldLogL()
 {
 	double temp1, ModelLogit, NICDlogit, ModelVar, TempLogL;
-	int ih, iy;
+	int ih, iy, iy_start, iy_end;
 
 	ModelVar = 0.1;
+	if (TBcalibPreCOVID == TBcalibPostCOVID) {
+		iy_start = 0;
+		iy_end = 13;
+	}
+	else if (TBcalibPreCOVID == 1) {
+		iy_start = 0;
+		iy_end = 7;
+	}
+	else {
+		iy_start = 7;
+		iy_end = 13;
+	}
 
 	// Calculate likelihood for % of PHC visits due to TB symptoms
 	TempLogL = 0.0;
 	for (ih = 0; ih < 2; ih++) {
-		for (iy = 0; iy < 13; iy++) {
+		for (iy = iy_start; iy < iy_end; iy++) {
 			if (ih == 0) {
 				temp1 = 0.5 * (((ModelTBdiag[iy + 27] - ModelTBdiagHIV[iy + 27]) / (ModelTBtests[iy + 27] - 
 					ModelTBtestsHIV[iy + 27])) + ((ModelTBdiag[iy + 28] - ModelTBdiagHIV[iy + 28]) /
@@ -23914,7 +23926,6 @@ double CalcTBtestYieldLogL()
 				pow(NICDlogit - ModelLogit, 2.0) / ModelVar);
 		}
 	}
-	cout << "TempLogL: "<< TempLogL <<endl;
 
 	return TempLogL;
 }
