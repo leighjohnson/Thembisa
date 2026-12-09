@@ -1586,11 +1586,12 @@ void Adult::UpdateProbAcqF(int group)
 
 void Adult::GetEndProfile()
 {
-	int ia, is, id, UpperAge;
+	int ia, is, id, iy, UpperAge;
 	double StopCABLA, StopPrEP, StopVM, NewHIVgroup[3], PosTesting[10], TestingToART[10];
 	double Fraction200, Temp1, Temp2, TempART, NewDiag[4][2], NewDiagAcute, NewARTacute, AcuteLink;
-	double ProbAcqT, ProbAcqU, RateAcq, UntestedPropn; // Variables new to THEMBISA v4
+	double ProbAcqT, ProbAcqU, RateAcq, UntestedPropn, KPtestAdj; 
 
+	iy = CurrYear - StartYear;
 	if(VirginInd==0){
 		UpperAge = 81;}
 	else{
@@ -1605,15 +1606,17 @@ void Adult::GetEndProfile()
 		StopPrEP = 0.0;
 		StopVM = 0.0;
 	}
-	if (PropnalImmART == 0){ AcuteLink = AsymStart[Sex] * EligibleAsym500[CurrYear - StartYear]; }
+	if (PropnalImmART == 0){ AcuteLink = AsymStart[Sex] * EligibleAsym500[iy]; }
 	else{
 		if (Sex == 1){
-			AcuteLink = (1.0 - exp(AsymStart[Sex] * RR_ARTinitiation[1])) *
-			EligibleAsym500[CurrYear - StartYear]; }
+			AcuteLink = (1.0 - exp(AsymStart[Sex] * RR_ARTinitiation[1])) * EligibleAsym500[iy]; }
 		else{
 			AcuteLink = (1.0 - exp(AsymStart[Sex] * RR_ARTinitiation[1] * RR_ARTstartM)) *
-			EligibleAsym500[CurrYear - StartYear]; }
+			EligibleAsym500[iy]; }
 	}
+	if (PWIDind == 1) { KPtestAdj = 1.0 + (RRtestingHarmRedn - 1.0) * (PropnInNSP[iy] + OATcoverage[iy]);}
+	else { KPtestAdj = 1.0; }
+
 	NewHIVgroup[0] = 0.0;
 	NewHIVgroup[1] = 0.0;
 	NewHIVgroup[2] = 0.0;
@@ -1630,8 +1633,8 @@ void Adult::GetEndProfile()
 		}
 		else{
 			for(is=0; is<10; is++){
-				PosTesting[is] = TotTestingRateSE[ia][is+2][Sex];
-				TestingToART[is] = HCTtoART_SE[ia][is][Sex];
+				PosTesting[is] = TotTestingRateSE[ia][is+2][Sex] * KPtestAdj;
+				TestingToART[is] = HCTtoART_SE[ia][is][Sex] * KPtestAdj;
 			}
 		}
 		Fraction200 = MnthlyCD4trans[ia][3][Sex]/(MnthlyCD4trans[ia][3][Sex] +
@@ -2067,19 +2070,19 @@ void Adult::GetEndProfile()
 			Temp1 = 0.0;
 			for(ia=0; ia<81; ia++){
 				Temp1 += NewHIV[ia];}
-			NewHIVinFSW.out[CurrSim-1][CurrYear-1985] += Temp1;
+			NewHIVinFSW.out[CurrSim-1][iy] += Temp1;
 		}
 		if (MSMind == 1){
 			Temp1 = 0.0;
 			for (ia = 5; ia<40; ia++){
 				Temp1 += NewHIV[ia];}
-			HIVincMSM.out[CurrSim - 1][CurrYear - 1985] += Temp1;
+			HIVincMSM.out[CurrSim - 1][iy] += Temp1;
 		}
 		if (PWIDind == 1) {
 			Temp1 = 0.0;
 			for (ia = 0; ia < 81; ia++) {
 				Temp1 += NewHIV[ia];}
-			NewHIVinPWID.out[CurrSim - 1][CurrYear - 1985] += Temp1;
+			NewHIVinPWID.out[CurrSim - 1][iy] += Temp1;
 		}
 		Temp1 = 0.0;
 		Temp2 = 0.0;
@@ -2089,8 +2092,8 @@ void Adult::GetEndProfile()
 				Temp2 += PosDiagnosedPreART[ia][is + 3] * (1.0 - exp(-MnthlyAIDSmort[ia][is][Sex]));
 			}
 		}
-		AIDSdeathsUndiag.out[CurrSim - 1][CurrYear - StartYear] += Temp1;
-		AIDSdeathsDiagPreART.out[CurrSim - 1][CurrYear - StartYear] += Temp2;
+		AIDSdeathsUndiag.out[CurrSim - 1][iy] += Temp1;
+		AIDSdeathsDiagPreART.out[CurrSim - 1][iy] += Temp2;
 		Temp1 = 0.0;
 		Temp2 = 0.0;
 		for (ia = 5; ia < 81; ia++){
@@ -2122,8 +2125,8 @@ void Adult::GetEndProfile()
 				Temp1 += StartingART[ia][is] * MortStartART[ia][is][Sex];
 			}
 		}
-		AIDSdeaths1st6moART.out[CurrSim - 1][CurrYear - StartYear] += Temp1;
-		AIDSdeathsAfter6moART.out[CurrSim - 1][CurrYear - StartYear] += Temp2;
+		AIDSdeaths1st6moART.out[CurrSim - 1][iy] += Temp1;
+		AIDSdeathsAfter6moART.out[CurrSim - 1][iy] += Temp2;
 	}
 }
 
@@ -3516,6 +3519,9 @@ void ReadAdultAssumps()
 	file.ignore(255, '\n');
 	file.ignore(255, '\n');
 	file >> OR_VLSonOAT;
+	file.ignore(255, '\n');
+	file.ignore(255, '\n');
+	file >> RRtestingHarmRedn;
 	file.close();
 	
 	// Perform basic calculations in "Adult assumptions" sheet
@@ -6690,8 +6696,7 @@ void SetActivityByStage()
 	double OR_VLS_PWID;
 
 	iy = CurrYear - StartYear;
-	OR_VLS_PWID = ORsuppressionPWID * pow(OR_VLSonOAT, RateOATstart[iy] / 
-		(RateOATstart[iy] + RateOATstop + ExitRateInjOAT));
+	OR_VLS_PWID = ORsuppressionPWID * pow(OR_VLSonOAT, OATcoverage[iy]);
 
 	// Calculate ARTinfectivity and ARTinfectivityPWID
 	theta = log(VLeffectInfectivity) / (ShapeVL * pow(2.0, ShapeVL - 1.0));
@@ -10872,9 +10877,11 @@ void UpdateMonthlySTesting()
 
 void CalcPWIDtestingYield()
 {
-	int ia, is;
-	double TempPos[2], TempNeg[2];
+	int ia, is, iy;
+	double TempPos[2], TempNeg[2], PWIDtestAdj;
 
+	iy = CurrYear - StartYear;
+	PWIDtestAdj = 1.0 + (RRtestingHarmRedn - 1.0) * (PropnInNSP[iy] + OATcoverage[iy]);
 	TempPos[0] = 0.0;
 	TempPos[1] = 0.0;
 	TempNeg[0] = 0.0;
@@ -10939,8 +10946,8 @@ void CalcPWIDtestingYield()
 		TempNeg[1] += (FH_ID.PosNoHCT[ia][0] + FL_ID.PosNoHCT[ia][0]) * TestingRateSE[ia][2][1] +
 			(FH_ID.PosHCTpreHIV[ia][0] + FL_ID.PosHCTpreHIV[ia][0]) * TestingRateSE[ia][7][1];
 	}
-	ModelTestsPWID[0] += TempNeg[0] + TempNeg[1];
-	ModelTestsPWID[1] += TempPos[0] + TempPos[1];
+	ModelTestsPWID[0] += (TempNeg[0] + TempNeg[1]) * PWIDtestAdj;
+	ModelTestsPWID[1] += (TempPos[0] + TempPos[1]) * PWIDtestAdj;
 }
 
 void OneMonth(int im)
@@ -14141,7 +14148,7 @@ void CalcVLSstartYr()
 	double LowVLstore[5][2][4]; // Denominators in LowVLuntreated, by CD4, sex and age (<15 naive, 15+ naive, <15 stopped, 15+ stopped)
 
 	iy = CurrYear - StartYear;
-	OR_VLS_PWID = ORsuppressionPWID * pow(OR_VLSonOAT, RateOATstart[iy] / (RateOATstart[iy] + RateOATstop + ExitRateInjOAT));
+	OR_VLS_PWID = ORsuppressionPWID * pow(OR_VLSonOAT, OATcoverage[iy]);
 	
 	Temp1[0] = pow((6.0 - log10(1000)) / (6.0 - log10(400)), ShapeVL); // F(t2) formula in Table 1 of JIAS 2021 (24(S5):e25776)
 	Temp1[1] = pow((6.0 - log10(50)) / (6.0 - log10(400)), ShapeVL50);
@@ -14975,15 +14982,17 @@ void SetCurrYearParameters()
 	}
 
 	// PWID parameters
+	PropnInNSP[iy] = 0.5 * (1.0 - exp(-0.02 * NeedleCoverage[iy]));
+	OATcoverage[iy] = RateOATstart[iy] / (RateOATstart[iy] + RateOATstop + ExitRateInjOAT);
+	if (FixedUncertainty == 1) { CoverageOAT.out[CurrSim - 1][iy] = OATcoverage[iy]; }
 	if (RateOATstart[iy] > 0.0) {
 		RRexitOAT = 1.0 + MaxExitInjOAT * (1.0 - exp(-EffectOATstartOnInjExit * RateOATstart[iy])) *
 			exp(-EffectOATstopOnInjExit * RateOATstop);
 	}
 	else { RRexitOAT = 1.0; }
 	if (RateOATstart[iy] > 0.0 || NeedleCoverage[iy] > 0.0) {
-		temp = RateOATstart[iy] / (RateOATstart[iy] + RateOATstop + ExitRateInjOAT);
-		RRneedleShareHarmRed = (temp * (1.0 - RednNeedleShareOAT) + 1.0 - temp) * (1.0 -
-			RednNeedleSharePerNeedleDist * NeedleCoverage[iy]);
+		RRneedleShareHarmRed = (OATcoverage[iy] * (1.0 - RednNeedleShareOAT) + 1.0 - OATcoverage[iy]) * 
+			(1.0 - RednNeedleSharePerNeedleDist * NeedleCoverage[iy]);
 		if (RRneedleShareHarmRed <= 0.0) { RRneedleShareHarmRed = 0.0001; }
 	}
 	else { RRneedleShareHarmRed = 1.0; }
@@ -19399,6 +19408,7 @@ void GetSummaryOutputs(const char* filout)
 	PrEPcoverageAllM.GetMeans();
 	PrEPcoverageAllF.GetMeans();
 	PrEPcoverageAll.GetMeans();
+	CoverageOAT.GetMeans();
 
 	for (i = 0; i<=SummOutRow; i++){
 		for (c = 0; c<86; c++){

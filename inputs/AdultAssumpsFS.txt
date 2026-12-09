@@ -365,3 +365,5 @@ EffectOATstopOnInjExit
 0.50
 OR_VLSonOAT
 1.45
+RRtestingHarmRedn
+2.00

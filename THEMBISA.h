@@ -343,6 +343,7 @@ double MaxExitInjOAT; ///< Maximum increase in ceasing injecting due to OAT
 double EffectOATstartOnInjExit; ///< Effect of OAT initiation rate on exit from injecting
 double EffectOATstopOnInjExit; ///< Effect of rate of stopping OAT on exit from injecting
 double OR_VLSonOAT; ///< Effect of OAT on viral suppression in PWID on ART
+double RRtestingHarmRedn; ///< RR of HIV testing in PWID on OAT or accessing NSP
 double ARTinfectivityPWID[4][2][81]; ///< Rel infectivity after ART start, by CD4, sex, age
 
 //=============================================================================
@@ -632,6 +633,8 @@ double FSWprev[86]; ///< Row 107
 double PWIDprev[86]; ///< HIV prevalence in PWID
 double PWIDprevM[86]; ///< HIV prevalence in male PWID
 double PWIDprevF[86]; ///< HIV prevalence in female PWID
+double PropnInNSP[86]; ///< Proportion of PWID regularly accessing needle & syringe programmes
+double OATcoverage[86]; ///< OAT coverage in PWID
 double RRexitOAT; ///< RR of ceasing injecting in current year due to OAT
 double RRneedleShareHarmRed; ///< RR of needle sharing in current year due to OAT & NSP
 double CondomUseFSW[86]; ///< % of sex workers using condoms at last sex
@@ -2684,6 +2687,7 @@ PostOutputArray PrEPcoverageAllF(56);
 PostOutputArray PrEPcoverageAll(56);
 PostOutputArray AdolescOnPrEP(51);
 PostOutputArray WomenOnVM(51);
+PostOutputArray CoverageOAT(56);
 PostOutputArray NewAIDSdiagTrend(5);
 PostOutputArray NewAIDSdiagAge(20);
 PostOutputArray MSMpropn18to24(56);
