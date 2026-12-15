@@ -68,8 +68,10 @@ HIVeffectSex[4]
 0.00	0.08	0.24	0.45
 HIVeffectFSWentry[4]
 0.00	0.12	0.35	0.60
-InitFSWprev
+InitHRFprev
 0.000832	0.001000
+InitFSWprevMult
+1.00
 TransmST[2]
 0.006337	0.01482
 TransmLT[2]	

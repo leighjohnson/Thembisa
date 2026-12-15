@@ -159,7 +159,7 @@ void Child::GetStartYrProfile()
 	for(im=0; im<133; im++){
 		PopByAge[im] = 0.0;}
 
-	MatPrev = HighRiskPropn[1] * InitFSWprev;
+	MatPrev = HighRiskPropn[1] * InitHRFprev;
 	for(im=0; im<133; im++){
 		x1 = im/12.0;
 		DoubleIntDif1 = modf(x1, &intpart1);
@@ -850,7 +850,7 @@ void Adult::GetStartYrProfile()
 {
 	int ia, ic;
 	int BehavGroup;
-	double PartnerRiskPropn, Base, MSMadj, IDpropn, Temp;
+	double PartnerRiskPropn, Base, MSMadj, FSWadj, IDpropn, Temp;
 
 	BehavGroup = 0;
 	if(Risk==2){
@@ -866,6 +866,8 @@ void Adult::GetStartYrProfile()
 	}
 	if (MSMind == 1){ MSMadj = InitMSMprevRatio; }
 	else{ MSMadj = 1.0; }
+	if(FSWind==1){ FSWadj = InitFSWprevMult; }
+	else { FSWadj = 1.0; }
 	if (Sex == 0) { Temp = InitPWIDpropnM; }
 	else { Temp = InitPWIDpropnM * RR_IDfem[Risk-1]; }
 	if (PWIDind == 1) { IDpropn = Temp; }
@@ -936,10 +938,10 @@ void Adult::GetStartYrProfile()
 		if(Risk==2 || ia<5 || ia>39 || VirginInd==1){
 			NegNoHCT[ia] = Base;}
 		else{
-			NegNoHCT[ia] = Base * (1.0 - InitFSWprev * InitPrevAdj[ia-5][Sex] * 
-				MSMadj * HighRiskPropn[1]/HighRiskPropn[Sex]);
-			PosNoHCT[ia][1] = Base * InitFSWprev * InitPrevAdj[ia-5][Sex] * 
-				MSMadj * HighRiskPropn[1] / HighRiskPropn[Sex];
+			NegNoHCT[ia] = Base * (1.0 - InitHRFprev * InitPrevAdj[ia-5][Sex] * 
+				MSMadj * FSWadj * HighRiskPropn[1]/HighRiskPropn[Sex]);
+			PosNoHCT[ia][1] = Base * InitHRFprev * InitPrevAdj[ia-5][Sex] * 
+				MSMadj * FSWadj * HighRiskPropn[1] / HighRiskPropn[Sex];
 		}
 	}
 }
@@ -2409,7 +2411,7 @@ void AdultTB::SetStartProfile()
 
 	for (ia = 0; ia < 81; ia++) {
 		if (ia >= 5 && ia < 40) {
-			HIVtemp = InitFSWprev * InitPrevAdj[ia - 5][Sex] * HighRiskPropn[1];
+			HIVtemp = InitHRFprev * InitPrevAdj[ia - 5][Sex] * HighRiskPropn[1];
 			HIVstage[ia][0] = Total[ia] * (1.0 - HIVtemp);
 			for (is = 1; is < 44; is++) { HIVstage[ia][is] = 0.0; }
 			HIVstage[ia][6] = Total[ia] * HIVtemp;
@@ -3061,7 +3063,10 @@ void ReadAdultAssumps()
 		file>>HIVeffectFSWentry[ic];}
 	file.ignore(255,'\n');
 	file.ignore(255,'\n');
-	file >> InitFSWprev >> MaxInitFSWprev;
+	file >> InitHRFprev >> MaxInitHRFprev;
+	file.ignore(255, '\n');
+	file.ignore(255, '\n');
+	file >> InitFSWprevMult;
 	file.ignore(255,'\n');
 	file.ignore(255,'\n');
 	file>>TransmST[0]>>TransmST[1];
@@ -21993,7 +21998,7 @@ void SimulateParameters()
 	if(InclPriors[18][0]==1){
 		ARTcondom = 1.0 - pow(0.46, SamplePrior(18));}
 	if(InclPriors[19][0]==1){
-		InitFSWprev = SamplePrior(19) * MaxInitFSWprev;}
+		InitHRFprev = SamplePrior(19) * MaxInitHRFprev;}
 	if(InclPriors[20][0]==1){
 		TransmST[1] = SamplePrior(20);}
 	if(InclPriors[21][0]==1){
@@ -22377,6 +22382,8 @@ void SimulateParameters()
 		RednNeedleSharePerNeedleDist = SamplePrior(149);}
 	if (InclPriors[150][0] == 1) {
 		ORsuppressionPWID = SamplePrior(150);}
+	if (InclPriors[151][0] == 1) {
+		InitFSWprevMult = exp(SamplePrior(151));}
 	
 	// Update natural history calculations
 	CD4duration[1] = (1.0/CD4decline[0]) - CD4duration[0];
@@ -25029,7 +25036,7 @@ void SimulateParameters_IMIS()
 	if(InclPriors[18][0]==1){
 		ARTcondom = 1.0 - pow(0.46, GetParameter(18));}
 	if(InclPriors[19][0]==1){
-		InitFSWprev = GetParameter(19) * MaxInitFSWprev;}
+		InitHRFprev = GetParameter(19) * MaxInitHRFprev;}
 	if(InclPriors[20][0]==1){
 		TransmST[1] = GetParameter(20);}
 	if(InclPriors[21][0]==1){
@@ -25415,6 +25422,8 @@ void SimulateParameters_IMIS()
 		RednNeedleSharePerNeedleDist = GetParameter(149);}
 	if (InclPriors[150][0] == 1) {
 		ORsuppressionPWID = GetParameter(150);}
+	if (InclPriors[151][0] == 1) {
+		InitFSWprevMult = exp(GetParameter(151));}
 	
 	// Update natural history calculations
 	CD4duration[1] = (1.0/CD4decline[0]) - CD4duration[0];

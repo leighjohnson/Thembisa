@@ -156,8 +156,9 @@ double HIVeffectFSWexit[4]; ///< Increase in rate of exit from commercial sex, b
 
 ///< HIV transmission assumptions (sexual)
 
-double InitFSWprev; ///< Initial HIV prevalence in FSWs and high risk group, ages 15-49
-double MaxInitFSWprev; ///< Maximum initial HIV prevalence in FSWs and high risk group, ages 15-49
+double InitHRFprev; ///< Initial HIV prevalence in high-risk females, ages 15-49
+double MaxInitHRFprev; ///< Maximum initial HIV prevalence in high-risk females, ages 15-49
+double InitFSWprevMult; ///< Ratio of HIV prev in FSWs to high-risk females at start of simulation
 double TransmST[2]; ///< Transm prob per act of unprotected sex with infected ST partner, by sex
 					///< of susceptible partner (0 ==> F-to-M transmission prob)
 double TransmLT[2]; ///< Transm prob per act of unprotected sex with infected LT partner
@@ -1493,7 +1494,7 @@ double TBprev2018[2]; ///< Modelled pulmonary TB prevalence in 2018, by sex
 
 double LogLikelihood;
 const int MCMCdim = 6; ///< Number of parameters in uncertainty analysis
-const int MaxPriors = 151; ///< Number of input rows in Priors file (149 for HIV, 65 for TB)
+const int MaxPriors = 152; ///< Number of input rows in Priors file (149 for HIV, 65 for TB)
 int InclPriors[MaxPriors][2]; ///< Indicator of which priors are included (1st index) and if
 							  ///< included their index in MCMCdim (2nd index)
 double RandPrior[MCMCdim]; ///< Random numbers used to sample from prior in current simulation
