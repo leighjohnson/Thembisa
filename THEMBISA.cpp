@@ -6632,6 +6632,8 @@ void CalcInterruptions()
 
 	// Age and sex multipliers to interruption rates
 	if (iy == 0){
+		CurrARTinitiation[0] = 0.0;
+		CurrARTinitiation[1] = 0.0;
 		PaedRatio = ARTinterruptionPaed / ARTinterruptionRate;
 		for (ia = 0; ia < 25; ia++){
 			AgeAdjInterrupt[ia][1] = 1.0 + (exp(0.4 * (ia - 10)) / (1.0 + exp(0.4 * (ia - 10)))) *
