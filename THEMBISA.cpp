@@ -4756,6 +4756,9 @@ void ReadARTtotals()
 	file >> AveDurImmART[0] >> AveDurImmART[1];
 	file.ignore(255, '\n');
 	file.ignore(255, '\n');
+	file >> ARTprovResAdj;
+	file.ignore(255, '\n');
+	file.ignore(255, '\n');
 	for (ic = 0; ic < 2; ic++){
 		for (iy = 0; iy<10; iy++){
 			file >> AgeDbnKidsStartingART[iy][ic];
@@ -21425,7 +21428,7 @@ double CalcARTtotalLogL()
 			else if (projdate < 2022.0){ ARTimmigPropn *= (AveDurImmART[0] + 
 				(AveDurImmART[1] - AveDurImmART[0]) * (projdate - 2017.0) / 5.0); }
 			else{ ARTimmigPropn *= AveDurImmART[1]; }
-			ARTtotals[ii][4] = (ARTtotals[ii][2] + ARTtotals[ii][3]) / (1.0 - ARTimmigPropn);
+			ARTtotals[ii][4] = (ARTtotals[ii][2] + ARTtotals[ii][3]) * ARTprovResAdj / (1.0 - ARTimmigPropn);
 			if (ARTtotals[ii][2] == 0.0){ modelest[ii] = ARTmodelled[ii][0]; }
 			else{
 				if (ARTtotals[ii][3] < ARTmodelled[ii][0]){
@@ -21453,7 +21456,7 @@ double CalcARTtotalLogL()
 					(AveDurImmART[1] - AveDurImmART[0]) * (projdate - 2017.0) / 5.0);
 			}
 			else{ ARTimmigPropn *= AveDurImmART[1]; }
-			ARTtotalsP[ii][4] = (ARTtotalsP[ii][2] + ARTtotalsP[ii][3])/(1.0 - ARTimmigPropn);
+			ARTtotalsP[ii][4] = (ARTtotalsP[ii][2] + ARTtotalsP[ii][3]) * ARTprovResAdj/(1.0 - ARTimmigPropn);
 			if (ARTtotalsP[ii][2] == 0.0){ modelestP[ii] = ARTmodelledP[ii][0]; }
 			else{
 				if (ARTtotalsP[ii][3] < ARTmodelledP[ii][0]){

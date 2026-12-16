@@ -1408,8 +1408,8 @@ double RRdiagDeathsPIP[2]; ///< RR of death being recorded in facility if HIV-ne
 double AIDScasesByYr[5]; ///< Reported new adult AIDS cases, 1990-94
 double AIDScasesProfile[10][2]; ///< Reported new adult AIDS cases (1993-94) by age (1st index) & sex
 
-const int ARTdataPoints = 206; ///< Number of reported ART totals that combine adults and children
-const int ARTdataPointsP = 149; ///< Number of reported ART totals in children
+const int ARTdataPoints = 218; ///< Number of reported ART totals that combine adults and children
+const int ARTdataPointsP = 161; ///< Number of reported ART totals in children
 const int ARTdataPointsM = 4; ///< Number of estimates of fraction of adult ART patients who are men
 double ARTtotals[ARTdataPoints][5]; ///< Total numbers on ART in public and private sectors
 double ARTtotalsP[ARTdataPointsP][5]; ///< Total children on ART in public and private sectors
@@ -1419,6 +1419,7 @@ double LastDateCum; ///< Last date when reported public totals were definitely c
 double AnnSwitchCumToCurr; ///< Annual rate of switch from reporting cumulative totals to current 
 						   ///< totals, after LastDateCum
 double AveDurImmART[2]; ///< Average time spent on ART from outside SA for recent migrants (2017, 2022)
+double ARTprovResAdj; ///< Ratio of # residents on ART to # people receiving ART in the province
 double SDchangeBspline; ///< Std deviation of change in B spline coefficient (sampled from hyperprior)
 double MalePropnART[86]; ///< Fraction of adult ART initiators who are male (by year)
 double TotBeginART[86]; ///< Total # patients starting ART (by year)
