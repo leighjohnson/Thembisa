@@ -34,8 +34,8 @@ int _tmain()
 
 	start = clock();
 	//GenerateSample(); // Not yet updated in THEMBISA
-	//RunSample();	// Remember to set FixedUncertainty = 1 before running this function
-	runIMIS(0.0);
+	RunSample();	// Remember to set FixedUncertainty = 1 before running this function
+	//runIMIS(0.0);
 	//MaximizeLikelihood(0.0000001, "InitialSimplex.txt", "FinalSimplex.txt");
 	/*ReadAllFiles();
 	CurrSim = 1;
@@ -23936,7 +23936,7 @@ double CalcTBtestYieldLogL()
 void SimulateTBparams()
 {
 	int i, is, iy, MCMCindex;
-	double Temp, Temp2;
+	double Temp, Temp2, HealthSeekingSmPos;
 
 	if (FixedUncertainty == 0) {
 		int seed = 8222 + CurrSim * 53;
@@ -24005,7 +24005,10 @@ void SimulateTBparams()
 		RR_TBmortTreatedHIV = SamplePrior(16);
 	}
 	if (InclPriors[17][0] == 1) {
-		HealthSeekingTB = SamplePrior(17);
+		HealthSeekingSmPos = SamplePrior(17);
+		if (InclPriors[33][0] == 0) {
+			HealthSeekingTB = HealthSeekingSmPos/RRsymptomsSmPos;
+		}
 	}
 	if (InclPriors[18][0] == 1) {
 		HealthSeekingGen = SamplePrior(18);
@@ -24058,6 +24061,9 @@ void SimulateTBparams()
 	}
 	if (InclPriors[33][0] == 1) {
 		RRsymptomsSmPos = SamplePrior(33);
+		if (InclPriors[17][0] == 1) {
+			HealthSeekingTB = HealthSeekingSmPos / RRsymptomsSmPos;
+		}
 	}
 	if (InclPriors[34][0] == 1) {
 		Cough2wkActiveSmNeg = SamplePrior(34);
@@ -25691,7 +25697,7 @@ void SimulateParameters_IMIS()
 void SimulateTBparamsIMIS()
 {
 	int i, is, iy, offset, MCMCindex;
-	double Temp, Temp2;
+	double Temp, Temp2, HealthSeekingSmPos;
 	double r[MCMCdim]; // Random variables from U(0, 1)
 	double MultNorm[MCMCdim]; // Sampled parameters from multivariate normal dbn
 
@@ -25770,7 +25776,10 @@ void SimulateTBparamsIMIS()
 		RR_TBmortTreatedHIV = GetParameter(16);
 	}
 	if (InclPriors[17][0] == 1) {
-		HealthSeekingTB = GetParameter(17);
+		HealthSeekingSmPos = GetParameter(17);
+		if (InclPriors[33][0] == 0) {
+			HealthSeekingTB = HealthSeekingSmPos / RRsymptomsSmPos;
+		}
 	}
 	if (InclPriors[18][0] == 1) {
 		HealthSeekingGen = GetParameter(18);
@@ -25823,6 +25832,9 @@ void SimulateTBparamsIMIS()
 	}
 	if (InclPriors[33][0] == 1) {
 		RRsymptomsSmPos = GetParameter(33);
+		if (InclPriors[17][0] == 1) {
+			HealthSeekingTB = HealthSeekingSmPos / RRsymptomsSmPos;
+		}
 	}
 	if (InclPriors[34][0] == 1) {
 		Cough2wkActiveSmNeg = GetParameter(34);

@@ -18,7 +18,7 @@ int ProjectionTerm = 41; ///< Note that entering term of 10 will give you result
 int CurrYear;
 int CurrMonth; ///< 0 to 11
 
-int FixedUncertainty = 0;
+int FixedUncertainty = 1;
 const int VaryFutureInterventions = 0; ///< 0 = fix the future rollout at Rollout.txt values
 const int VaryFutureInterventionsTB = 0; ///< 0 = fix the future rollout at TBrollout.txt values
 const int FixedARTinitiation = 0; ///< 1 = fix the rates of ART initiation at the values generated in
@@ -1501,15 +1501,15 @@ double TBprev2018[2]; ///< Modelled pulmonary TB prevalence in 2018, by sex
 ///< Priors and likelihood
 
 double LogLikelihood;
-const int MCMCdim = 10; ///< Number of parameters in uncertainty analysis
-const int MaxPriors = 66; ///< Number of input rows in Priors file (149 for HIV, 65 for TB)
+const int MCMCdim = 1; ///< Number of parameters in uncertainty analysis
+const int MaxPriors = 67; ///< Number of input rows in Priors file (149 for HIV, 65 for TB)
 int InclPriors[MaxPriors][2]; ///< Indicator of which priors are included (1st index) and if
 							  ///< included their index in MCMCdim (2nd index)
 double RandPrior[MCMCdim]; ///< Random numbers used to sample from prior in current simulation
 double Cholesky1[MCMCdim][MCMCdim];
 double Covariance[MCMCdim][MCMCdim]; ///< The covariance matrix for the MCMC parameters
-const int InitSample = 2000;
-const int ResampleSize = 1000;
+const int InitSample = 10000;
+const int ResampleSize = 10;
 int SampleID[ResampleSize];
 int CurrSim;
 double temp[ResampleSize][41]; ///< Previously local to the SampleInput function in OutputArray class
