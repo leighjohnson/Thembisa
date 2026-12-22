@@ -1330,9 +1330,9 @@ double ObservedProvHH_P[5]; ///< HIV prevalence in kids aged 2-14 in selected pr
 double ObservedProvHH[6][2]; ///< HIV prevalence in selected province by year and age (15-24, 25+)
 double ObservedPrevANC[5][29]; ///< ANC prevalence by age and year (1991-2015, 2017, 2019, 2022, 2025)
 double ObservedProvANC[26]; ///< ANC prevalence in selected province (1990-2015, 2017)
-double ObservedPrevHCT[16]; ///< HIV prevalence in adults tested for HIV 2004-8, 2010, 2012, 2015-23
+double ObservedPrevHCT[18]; ///< HIV prevalence in adults tested for HIV 2004-8, 2010, 2012, 2015-23
 double ObservedPrevHCT_P[8]; ///< HIV prevalence in kids tested for HIV, 2015-21
-double ObsHCTprevAgeSex[5][4]; ///< HIV prev in HCT by risk (M 15-24, F 15-24, 25-49, 50, ANC) & yr
+double ObsHCTprevAgeSex[5][6]; ///< HIV prev in HCT by risk (M 15-24, F 15-24, 25-49, 50, ANC) & yr
 double ObsCoverage[2][3]; ///< % of HIV-positive M & F (1st index) on ART by survey (2nd index)
 double ObsAHDpaedART[4]; ///< % of kids starting ART w severe immunodeficiency (DHIS, by year)
 double SEprev05[12][2]; ///< std error of HIV prevalence estimates in 2005 HSRC survey
@@ -1346,13 +1346,13 @@ double SEprovHH_P[5];
 double SEprovHH[6][2];
 double SEprevANC[5][29];
 double SEprovANC[26];
-double SEprevHCT[16];
+double SEprevHCT[18];
 double SEprevHCT_P[8];
 double SEcoverage[2][3];
 double SE_AHDpaedART[4];
 double RecordedHCT_P[5]; ///< Recorded numbers of HIV tests in children, 2015-17. Redundant
 double RecordedHCT_P_CoV[5]; ///< Coefficients of variation for numbers of HIV tests in kids (on log scale)
-double AdultTestsAgeSex[5][4]; ///< Propn of adult HIV tests by risk (M 15-24, F 15-24, 25-49, 50, ANC), year
+double AdultTestsAgeSex[5][6]; ///< Propn of adult HIV tests by risk (M 15-24, F 15-24, 25-49, 50, ANC), year
 const int nCSWstudies = 45;
 double CSWstudyDetails[nCSWstudies][3];
 const int nMSMstudies = 20;
@@ -1439,10 +1439,10 @@ double ModelPrevPaed2[2][2][3]; ///< Prevalence by age (0-4, 5-14), sex and year
 double ModelPrevU208; ///< Prevalence under age 2 in 2008 
 double ModelProvHH[6][2];
 double ModelProvHH_P[5];
-double ModelPrevHCT[16];
+double ModelPrevHCT[18];
 double ModelPrevHCT_P[8];
-double ModelTestsAgeSex[5][4];
-double ModelPosTestsAgeSex[5][4];
+double ModelTestsAgeSex[5][6];
+double ModelPosTestsAgeSex[5][6];
 double ModelCoverage[2][3];
 double ModelAHDpaedART[4];
 

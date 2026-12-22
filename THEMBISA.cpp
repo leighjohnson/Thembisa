@@ -4434,21 +4434,21 @@ void ReadHCTprevData()
 	}
 	
 	file.ignore(255, '\n');
-	for (iy = 0; iy<4; iy++){
+	for (iy = 0; iy<6; iy++){
 		for (ir = 0; ir < 5; ir++){
 			file >> AdultTestsAgeSex[ir][iy];
 		}
 	}
 	file.ignore(255, '\n');
 	file.ignore(255, '\n');
-	for (iy = 0; iy<4; iy++){
+	for (iy = 0; iy<6; iy++){
 		for (ir = 0; ir < 5; ir++){
 			file >> ObsHCTprevAgeSex[ir][iy];
 		}
 	}
 	file.ignore(255, '\n');
 	file.ignore(255, '\n');
-	for (iy = 0; iy < 16; iy++){
+	for (iy = 0; iy < 18; iy++){
 		file >> idum >> ObservedPrevHCT[iy] >> SEprevHCT[iy];
 	}
 	file.close();
@@ -21198,11 +21198,11 @@ double CalcHCTlogL()
 double CalcHCTprevLogL()
 {
 	int iy;
-	double HCTlogL, ModelError, VarLogit[16];
+	double HCTlogL, ModelError, VarLogit[18];
 
 	// Calculate ModelError and VarLogit
 	ModelError = 0.0;
-	for (iy = 0; iy < 16; iy++){
+	for (iy = 0; iy < 18; iy++){
 		VarLogit[iy] = pow(SEprevHCT[iy] / (ObservedPrevHCT[iy] * (1.0 - ObservedPrevHCT[iy])), 2.0);
 		//ModelError += pow(log(ModelPrevHCT[iy] / (1.0 - ModelPrevHCT[iy])) -
 		//	log(ObservedPrevHCT[iy] / (1.0 - ObservedPrevHCT[iy])), 2.0) - VarLogit[iy];
@@ -21211,7 +21211,7 @@ double CalcHCTprevLogL()
 
 	// Calculate likelihood
 	HCTlogL = 0.0;
-	for (iy = 0; iy < 16; iy++){
+	for (iy = 0; iy < 18; iy++){
 		HCTlogL += -0.5 * (log(2.0 * 3.141592654 * (VarLogit[iy] + ModelError)) +
 			pow(log(ModelPrevHCT[iy] / (1.0 - ModelPrevHCT[iy])) - log(ObservedPrevHCT[iy]/
 			(1.0 - ObservedPrevHCT[iy])), 2.0) / (VarLogit[iy] + ModelError));
@@ -21278,7 +21278,7 @@ double CalcHCTageSexLogL()
 	ModelError = pow(0.01, 2.0);
 	// Calculate likelihood for proportions of tests by age/sex/risk
 	HCTlogL = 0.0;
-	for (iy = 0; iy < 4; iy++){
+	for (iy = 0; iy < 6; iy++){
 		temp = 0.0;
 		for (ir = 0; ir < 5; ir++){ temp += ModelTestsAgeSex[ir][iy]; }
 		for (ir = ir_start; ir < 4; ir++){
@@ -21293,7 +21293,7 @@ double CalcHCTageSexLogL()
 
 	ModelError = pow(0.003, 2.0);
 	// Calculate likelihood for HCT prevalence by age/sex/risk
-	for (iy = 0; iy < 4; iy++){
+	for (iy = 0; iy < 6; iy++){
 		for (ir = ir_start; ir < 5; ir++){
 			ModelEst[ir] = ModelPosTestsAgeSex[ir][iy] / ModelTestsAgeSex[ir][iy];
 			if (ProvModel == 1 && ProvID == "WC" && ir == 1){
