@@ -1353,9 +1353,9 @@ double SE_AHDpaedART[4];
 double RecordedHCT_P[5]; ///< Recorded numbers of HIV tests in children, 2015-17. Redundant
 double RecordedHCT_P_CoV[5]; ///< Coefficients of variation for numbers of HIV tests in kids (on log scale)
 double AdultTestsAgeSex[5][6]; ///< Propn of adult HIV tests by risk (M 15-24, F 15-24, 25-49, 50, ANC), year
-const int nCSWstudies = 45;
+const int nCSWstudies = 47;
 double CSWstudyDetails[nCSWstudies][3];
-const int nMSMstudies = 20;
+const int nMSMstudies = 21;
 double MSMstudyDetails[nMSMstudies+1][4];
 const int nPWIDstudies = 18;
 double PWIDstudyDetails[nPWIDstudies + 1][3];

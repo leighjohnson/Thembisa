@@ -20799,7 +20799,7 @@ double CalcMSMprevLogL()
 	}
 	VarRandEffects = VarRandEffects / 20.0;*/
 	if (ProvModel == 0){ VarRandEffects = 0.59; }
-	else{ VarRandEffects = 0.12; }
+	else{ VarRandEffects = 0.25; }
 	if (VarRandEffects < 0.0){ VarRandEffects = 0.0; }
 	if (FixedUncertainty == 1){ ErrorVariance.out[CurrSim - 1][1] = VarRandEffects; }
 
