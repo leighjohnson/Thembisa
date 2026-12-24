@@ -27,6 +27,8 @@ Prevalence of previous TB at baseline
 Latent TB parameters	
 0.98	0.064
 Latent TB scaling factor 	
-1	
+1.00
+Active TB scaling factor 
+1.00
 Initial % of TB cases that are rif resistant 0.018	
 0.018	

@@ -49,8 +49,8 @@
 0	0	1.000	1.000
 25. Prob of cure if patient drops out before completing TB Rx
 0	0	1.000	1.000
-26. Ultimate proportion of symptomatic TB patients who get screened
-0	0	1.000	1.000
+26. Reduction in social contacts in 2020, due to COVID
+0	0	8.096	3.987
 27. Relative rate of health seeking in women, compared to men
 0	1	83.13	53.63
 28. Annual mortality rate in HIV-neg men receiving TB treatment

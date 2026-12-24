@@ -23896,7 +23896,7 @@ double CalcTBtestYieldLogL()
 	double temp1, ModelLogit, NICDlogit, ModelVar, TempLogL;
 	int ih, iy, iy_start, iy_end;
 
-	ModelVar = 0.1;
+	ModelVar = 0.01;
 	if (TBcalibPreCOVID == TBcalibPostCOVID) {
 		iy_start = 0;
 		iy_end = 13;
@@ -24032,7 +24032,8 @@ void SimulateTBparams()
 		TBpartialRxCure = SamplePrior(24);
 	}
 	if (InclPriors[25][0] == 1) {
-		UltTBsymptomScreen = SamplePrior(25);
+		ContactRednCOVID[0] = SamplePrior(25);
+		ContactRednCOVID[1] = ContactRednCOVID[0] * 0.67;
 	}
 	if (InclPriors[26][0] == 1) {
 		RRhealthSeekingFem = SamplePrior(26);
@@ -25803,7 +25804,8 @@ void SimulateTBparamsIMIS()
 		TBpartialRxCure = GetParameter(24);
 	}
 	if (InclPriors[25][0] == 1) {
-		UltTBsymptomScreen = GetParameter(25);
+		ContactRednCOVID[0] = GetParameter(25);
+		ContactRednCOVID[1] = ContactRednCOVID[0] * 0.67;
 	}
 	if (InclPriors[26][0] == 1) {
 		RRhealthSeekingFem = GetParameter(26);

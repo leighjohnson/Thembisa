@@ -39,7 +39,7 @@ RatioMinToBaseInfectivity
 PropFastProg 0.05
 0.0903
 Reactivation 0.001
-0.00100
+0.00170
 MortalitySmPos
 0.0843
 MortalitySmNeg
