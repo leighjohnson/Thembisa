@@ -112,7 +112,7 @@
 56. Annual rate of FSW contact for unmarried high risk men aged 21
 0	1	5.44444	1.55556
 57. Rate of HCT uptake in HIV-negative non-pregnant women in 2010
-0	1	44.4444	79.3651
+0	1	5.165	10.331
 58. Coefficient for age^2 effect on male rate of HCT uptake
 0	1	36.0	1.20
 59. Coefficient for age^2 effect on female rate of HCT uptake
