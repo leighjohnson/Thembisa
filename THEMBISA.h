@@ -629,6 +629,7 @@ double MaxARTerror;
 //double FSW_HIVprofile[56][15]; ///< 3 neg stages, 4 undiag pos, 4 diag pre-ART, 4 ART
 double NewHIVinClients; ///< Only including transmission from SWs to clients
 double NewHIVinClientsNotFromSW; ///< Transmission from non-SW partners to clients
+double NewHIVneedle; ///< HIV transmission from needle sharing in PWID
 double HIVprev15to49[86]; ///< Row 89
 double FSWprev[86]; ///< Row 107
 double PWIDprev[86]; ///< HIV prevalence in PWID
@@ -2199,6 +2200,7 @@ PostOutputArray NewHIVclientsNotSW(56);
 PostOutputArray NewHIVinMSM(56);
 PostOutputArray NewHIVinTGW(56);
 PostOutputArray NewHIVinPWID(56);
+PostOutputArray NewHIVneedleSharing(56);
 PostOutputArray HIVinc0to14(56);
 PostOutputArray HIVinc15to49(56);
 PostOutputArray HIVinc15to49adj(56);

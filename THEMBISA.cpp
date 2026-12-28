@@ -1762,6 +1762,11 @@ void Adult::GetEndProfile()
 						(1.0 - exp(-FSWcontactRate[ia] * pow(FSWcontactMarried, MarriedInd)));
 				}
 			}
+			if (PWIDind == 1 && FixedUncertainty == 1) {
+				if (ProbHIVacq[ia][0] > 0.0) {
+					NewHIVneedle = NewHIVneedle - NewHIV[ia] * TransmNS[0] / log(1.0 - ProbHIVacq[ia][0]);
+				}
+			}
 		}
 		// Calculate transitions for HIV-positive untreated states
 		// (a) Acute infections
@@ -12012,6 +12017,7 @@ void ResetMonthlyCum()
 		NewHIVinFSW.out[CurrSim-1][CurrYear-1985] = 0.0;
 		HIVincMSM.out[CurrSim - 1][CurrYear - 1985] = 0.0;
 		NewHIVinPWID.out[CurrSim - 1][CurrYear - 1985] = 0.0;
+		NewHIVneedle = 0.0;
 		NewElig350[0] = 0.0;
 		NewElig350[1] = 0.0;
 		NewElig500[0] = 0.0;
@@ -18463,6 +18469,7 @@ void ResultsAtEndOfYr2()
 	HIVincMSM.out[CurrSim - 1][iy] *= 1.0 / (PropnTGW * RR_HIV_TGW + 1.0 - PropnTGW);
 	HIVincTGW.out[CurrSim - 1][iy] = HIVincMSM.out[CurrSim - 1][iy] * RR_HIV_TGW;
 	HIVincPWID.out[CurrSim - 1][iy] = NewHIVinPWID.out[CurrSim - 1][iy] / NegPWID.out[CurrSim - 1][iy];
+	NewHIVneedleSharing.out[CurrSim - 1][iy] = NewHIVneedle;
 
 	// Incidence:prevalence ratio
 	IncPrevRatio.out[CurrSim - 1][iy] = TotalNewHIV.out[CurrSim - 1][iy] / TotalHIV.out[CurrSim - 1][iy];
@@ -19175,6 +19182,7 @@ void GetSummaryOutputs(const char* filout)
 	NewHIVinMSM.GetMeans();
 	NewHIVinTGW.GetMeans(); 
 	NewHIVinPWID.GetMeans();
+	NewHIVneedleSharing.GetMeans();
 	TotIncidence.GetMeans();
 	HIVinc15plus.GetMeans(); 
 	HIVinc15plusM.GetMeans(); 
