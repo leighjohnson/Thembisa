@@ -369,3 +369,5 @@ OR_VLSonOAT
 1.45
 RRtestingHarmRedn
 2.00
+PWID_PSEadj
+1.00

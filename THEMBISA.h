@@ -345,6 +345,7 @@ double EffectOATstartOnInjExit; ///< Effect of OAT initiation rate on exit from 
 double EffectOATstopOnInjExit; ///< Effect of rate of stopping OAT on exit from injecting
 double OR_VLSonOAT; ///< Effect of OAT on viral suppression in PWID on ART
 double RRtestingHarmRedn; ///< RR of HIV testing in PWID on OAT or accessing NSP
+double PWID_PSEadj; ///< Factor to adjust for uncertainty in PWID population size estimate
 double ARTinfectivityPWID[4][2][81]; ///< Rel infectivity after ART start, by CD4, sex, age
 
 //=============================================================================
@@ -1496,7 +1497,7 @@ double TBprev2018[2]; ///< Modelled pulmonary TB prevalence in 2018, by sex
 
 double LogLikelihood;
 const int MCMCdim = 6; ///< Number of parameters in uncertainty analysis
-const int MaxPriors = 152; ///< Number of input rows in Priors file (149 for HIV, 65 for TB)
+const int MaxPriors = 153; ///< Number of input rows in Priors file (149 for HIV, 65 for TB)
 int InclPriors[MaxPriors][2]; ///< Indicator of which priors are included (1st index) and if
 							  ///< included their index in MCMCdim (2nd index)
 double RandPrior[MCMCdim]; ///< Random numbers used to sample from prior in current simulation
@@ -2691,6 +2692,7 @@ PostOutputArray PrEPcoverageAllF(56);
 PostOutputArray PrEPcoverageAll(56);
 PostOutputArray AdolescOnPrEP(51);
 PostOutputArray WomenOnVM(51);
+PostOutputArray NSPcoverage(56);
 PostOutputArray CoverageOAT(56);
 PostOutputArray NewAIDSdiagTrend(5);
 PostOutputArray NewAIDSdiagAge(20);

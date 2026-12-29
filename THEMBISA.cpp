@@ -3532,6 +3532,9 @@ void ReadAdultAssumps()
 	file.ignore(255, '\n');
 	file.ignore(255, '\n');
 	file >> RRtestingHarmRedn;
+	file.ignore(255, '\n');
+	file.ignore(255, '\n');
+	file >> PWID_PSEadj;
 	file.close();
 	
 	// Perform basic calculations in "Adult assumptions" sheet
@@ -14998,9 +15001,13 @@ void SetCurrYearParameters()
 	}
 
 	// PWID parameters
-	PropnInNSP[iy] = 0.5 * (1.0 - exp(-0.02 * NeedleCoverage[iy]));
-	OATcoverage[iy] = RateOATstart[iy] / (RateOATstart[iy] + RateOATstop + ExitRateInjOAT);
-	if (FixedUncertainty == 1) { CoverageOAT.out[CurrSim - 1][iy] = OATcoverage[iy]; }
+	PropnInNSP[iy] = 0.5 * (1.0 - exp(-0.02 * NeedleCoverage[iy])) / PWID_PSEadj;
+	if(PropnInNSP[iy] > 0.999) { PropnInNSP[iy] = 0.999; }
+	OATcoverage[iy] = RateOATstart[iy] / ((RateOATstart[iy] + RateOATstop + ExitRateInjOAT) * PWID_PSEadj);
+	if (FixedUncertainty == 1) { 
+		NSPcoverage.out[CurrSim - 1][iy] = NeedleCoverage[iy] / PWID_PSEadj;
+		CoverageOAT.out[CurrSim - 1][iy] = OATcoverage[iy]; 
+	}
 	if (RateOATstart[iy] > 0.0) {
 		RRexitOAT = 1.0 + MaxExitInjOAT * (1.0 - exp(-EffectOATstartOnInjExit * RateOATstart[iy])) *
 			exp(-EffectOATstopOnInjExit * RateOATstop);
@@ -15008,7 +15015,7 @@ void SetCurrYearParameters()
 	else { RRexitOAT = 1.0; }
 	if (RateOATstart[iy] > 0.0 || NeedleCoverage[iy] > 0.0) {
 		RRneedleShareHarmRed = (OATcoverage[iy] * (1.0 - RednNeedleShareOAT) + 1.0 - OATcoverage[iy]) * 
-			(1.0 - RednNeedleSharePerNeedleDist * NeedleCoverage[iy]);
+			(1.0 - RednNeedleSharePerNeedleDist * NeedleCoverage[iy] / PWID_PSEadj);
 		if (RRneedleShareHarmRed <= 0.0) { RRneedleShareHarmRed = 0.0001; }
 	}
 	else { RRneedleShareHarmRed = 1.0; }
@@ -17212,7 +17219,7 @@ void UpdatePWID(Adult* NonInjecting, Adult* Injecting)
 	double Temp, EnterLT1, ExitLT1;
 	double NewPWID, ExPWID;
 
-	Temp = StartInjDrugs;
+	Temp = StartInjDrugs * PWID_PSEadj;
 	if (NonInjecting->Sex == 1) {
 		ii = NonInjecting->Risk - 1;
 		Temp *= RR_IDfem[ii];
@@ -19426,6 +19433,7 @@ void GetSummaryOutputs(const char* filout)
 	PrEPcoverageAllM.GetMeans();
 	PrEPcoverageAllF.GetMeans();
 	PrEPcoverageAll.GetMeans();
+	NSPcoverage.GetMeans();
 	CoverageOAT.GetMeans();
 
 	for (i = 0; i<=SummOutRow; i++){
@@ -22397,6 +22405,8 @@ void SimulateParameters()
 		ORsuppressionPWID = SamplePrior(150);}
 	if (InclPriors[151][0] == 1) {
 		InitFSWprevMult = exp(SamplePrior(151));}
+	if (InclPriors[152][0] == 1) {
+		PWID_PSEadj = SamplePrior(152);}
 	
 	// Update natural history calculations
 	CD4duration[1] = (1.0/CD4decline[0]) - CD4duration[0];
@@ -25437,6 +25447,8 @@ void SimulateParameters_IMIS()
 		ORsuppressionPWID = GetParameter(150);}
 	if (InclPriors[151][0] == 1) {
 		InitFSWprevMult = exp(GetParameter(151));}
+	if (InclPriors[152][0] == 1) {
+		PWID_PSEadj = GetParameter(152);}
 	
 	// Update natural history calculations
 	CD4duration[1] = (1.0/CD4decline[0]) - CD4duration[0];
