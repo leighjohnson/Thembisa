@@ -8265,6 +8265,39 @@ void UpdateBirths()
 		if (CurrMonth == 0){ AnyARTpreConcep[iy][5] = 0.0; }
 		for (ia = 0; ia < 36; ia++){ AnyARTpreConcep[iy][5] += BirthsByHIVstage[ia][6] / 12.0; }
 	}
+
+	// Outputs for PrEP in pregnant/breastfeeding women (PBFW)
+	if (FixedUncertainty == 1 && CurrMonth == 0) {
+		iy = CurrYear - StartYear;
+		if (iy > 0) {
+			Temp1 = 1.0 / (0.75 + AveBFdur[0]);
+			NewNegPreg[iy] = TotBirthsByStage[1] * (1.0 - exp(-Temp1)) / Temp1;
+			CumNegPreg[iy] = CumNegPreg[iy - 1] * exp(-Temp1) + NewNegPreg[iy - 1];
+			Temp1 = (1.0 / PrEPdurPreg) + 1.0 / (AveBFdur[0] + (DeliveryWk - FirstANCwk)/52.0);
+			NewPregPrEP[iy] = TotBirthsByStage[1] * PrEPpregnant[iy] * (1.0 - exp(-Temp1)) / Temp1;
+			NewPrEPinPBFW.out[CurrSim - 1][iy] = TotBirthsByStage[1] * PrEPpregnant[iy];
+			PBFWonPrEP.out[CurrSim - 1][iy] = PBFWonPrEP.out[CurrSim - 1][iy - 1] * exp(-Temp1) + 
+				NewPregPrEP[iy-1];
+			Temp1 = (1.0 / CABLAdurPreg) + 1.0 / (AveBFdur[0] + (DeliveryWk - FirstANCwk) / 52.0);
+			NewPregCABLA[iy] = TotBirthsByStage[1] * CABLApregnant[iy] * (1.0 - exp(-Temp1)) / Temp1;
+			NewCABLAinPBFW.out[CurrSim - 1][iy] = TotBirthsByStage[1] * CABLApregnant[iy];
+			PBFWonCABLA.out[CurrSim - 1][iy] = PBFWonCABLA.out[CurrSim - 1][iy - 1] * exp(-Temp1) + 
+				NewPregCABLA[iy - 1];
+			PrEPcoveragePBFW.out[CurrSim - 1][iy] = (PBFWonPrEP.out[CurrSim - 1][iy] + 
+				PBFWonCABLA.out[CurrSim - 1][iy]) / CumNegPreg[iy];
+		}
+		else {
+			CumNegPreg[iy] = 0.0;
+			NewNegPreg[iy] = 0.0;
+			NewPregPrEP[iy] = 0.0;
+			NewPregCABLA[iy] = 0.0;
+			PBFWonPrEP.out[CurrSim-1][iy] = 0.0;
+			PBFWonCABLA.out[CurrSim - 1][iy] = 0.0;
+			NewPrEPinPBFW.out[CurrSim - 1][iy] = 0.0;
+			NewCABLAinPBFW.out[CurrSim - 1][iy] = 0.0;
+			PrEPcoveragePBFW.out[CurrSim - 1][iy] = 0.0;
+		}
+	}
 }
 
 void GetBirthsByHIV()
@@ -19408,28 +19441,33 @@ void GetSummaryOutputs(const char* filout)
 	MSMonPrEP.GetMeans();
 	PWIDonPrEP.GetMeans();
 	AGYWonPrEP.GetMeans();
+	PBFWonPrEP.GetMeans();
 	NewPrEP_M.GetMeans();
 	NewPrEP_F.GetMeans();
 	NewPrEPinFSW.GetMeans();
 	NewPrEPinMSM.GetMeans();
 	NewPrEPinPWID.GetMeans();
 	NewPrEPinAGYW.GetMeans();
+	NewPrEPinPBFW.GetMeans();
 	MenOnCABLA.GetMeans();
 	WomenOnCABLA.GetMeans();
 	FSWonCABLA.GetMeans();
 	MSMonCABLA.GetMeans();
 	PWIDonCABLA.GetMeans();
 	AGYWonCABLA.GetMeans();
+	PBFWonCABLA.GetMeans();
 	NewCABLA_M.GetMeans();
 	NewCABLA_F.GetMeans();
 	NewCABLAinFSW.GetMeans();
 	NewCABLAinMSM.GetMeans();
 	NewCABLAinPWID.GetMeans();
 	NewCABLAinAGYW.GetMeans();
+	NewCABLAinPBFW.GetMeans();
 	PrEPcoverageFSW.GetMeans();
 	PrEPcoverageMSM.GetMeans();
 	PrEPcoveragePWID.GetMeans();
 	PrEPcoverageAGYW.GetMeans();
+	PrEPcoveragePBFW.GetMeans();
 	PrEPcoverageAllM.GetMeans();
 	PrEPcoverageAllF.GetMeans();
 	PrEPcoverageAll.GetMeans();
